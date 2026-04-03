@@ -1,787 +1,1006 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Happy Last Anniversary</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Dancing+Script:wght@400..700&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Dancing+Script:wght@400..700&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap"
+      rel="stylesheet"
+    />
     <style>
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(
+          150deg,
+          #fff8f0 0%,
+          #fde8ef 40%,
+          #f2e0f0 70%,
+          #e8d5f5 100%
+        );
+        font-family: "Cormorant Garamond", Georgia, serif;
+        overflow: hidden;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* ── Music Toggle ── */
+      .music-btn {
+        position: fixed;
+        top: 14px;
+        right: 14px;
+        z-index: 100;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1.5px solid #ffb6c1;
+        background: rgba(255, 248, 240, 0.88);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+        cursor: pointer;
+        font-size: 17px;
+        color: #ff85a1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          background 0.3s,
+          transform 0.3s,
+          opacity 0.3s;
+        box-shadow: 0 2px 10px rgba(255, 133, 161, 0.15);
+        line-height: 1;
+      }
+
+      .music-btn:hover {
+        background: #ffe8ee;
+        transform: scale(1.1);
+      }
+
+      .music-btn.muted {
+        opacity: 0.5;
+      }
+
+      .music-btn.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .secret-flowers {
+        position: fixed;
+        top: 14px;
+        left: 14px;
+        z-index: 99;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .flower-icon-btn {
+        border: none;
+        background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+        width: 24px;
+        height: 24px;
+        line-height: 1;
+        font-size: 24px;
+        transition:
+          transform 0.2s ease,
+          opacity 0.2s ease;
+      }
+
+      .flower-icon-btn:hover {
+        transform: scale(1.08);
+      }
+
+      .flower-icon-btn:not(.flower-pink-btn) {
+        cursor: default;
+      }
+
+      .flower-red {
+        color: #e85d5d;
+      }
+      .flower-yellow {
+        color: #e8b93e;
+      }
+      .flower-pink {
+        color: #ff85a1;
+      }
+
+      body.locked .card-scene,
+      body.locked .music-btn,
+      body.locked .secret-flowers {
+        pointer-events: none;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+
+      body.locked .card-scene {
+        filter: blur(3px);
+        opacity: 0.7;
+      }
+
+      body.locked .music-btn,
+      body.locked .secret-flowers {
+        opacity: 0.2;
+      }
+
+      .password-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 300;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background: linear-gradient(
+          155deg,
+          rgba(255, 248, 240, 0.95),
+          rgba(255, 214, 224, 0.9),
+          rgba(232, 213, 245, 0.9)
+        );
+        transition:
+          opacity 0.35s ease,
+          visibility 0.35s ease;
+      }
+
+      .password-overlay.hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .pass-card {
+        width: min(92vw, 370px);
+        border-radius: 14px;
+        border: 1.5px solid #ffb6c1;
+        background: rgba(255, 248, 240, 0.9);
+        box-shadow:
+          0 0 0 4px #fff8f0,
+          0 0 0 5.5px rgba(255, 182, 193, 0.45),
+          0 12px 26px rgba(255, 133, 161, 0.12);
+        padding: 18px 16px 16px;
+        text-align: center;
+      }
+
+      .pass-title {
+        font-family: "Playfair Display", serif;
+        font-size: 21px;
+        color: #bf6078;
+        letter-spacing: 0.3px;
+      }
+
+      .pass-hint {
+        margin-top: 4px;
+        font-family: "Dancing Script", cursive;
+        color: rgba(191, 96, 120, 0.7);
+        font-size: 18px;
+      }
+
+      .pass-output {
+        margin-top: 12px;
+        min-height: 28px;
+        font-size: 21px;
+        letter-spacing: 5px;
+        color: #c26a83;
+      }
+
+      .pass-status {
+        margin-top: 5px;
+        min-height: 20px;
+        color: #ca7c92;
+        font-size: 14px;
+      }
+
+      .pass-grid {
+        margin-top: 12px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .key-btn {
+        border: 1px solid #f6b8c7;
+        border-radius: 10px;
+        background: #fff6f2;
+        color: #bb6078;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 19px;
+        height: 45px;
+        cursor: pointer;
+        transition:
+          transform 0.18s ease,
+          background 0.18s ease;
+      }
+
+      .key-btn:hover {
+        transform: translateY(-1px);
+        background: #ffe8ef;
+      }
+
+      .key-btn.action {
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .shake {
+        animation: pass-shake 0.33s ease-in-out;
+      }
+
+      @keyframes pass-shake {
+        0%,
+        100% {
+          transform: translateX(0);
         }
-
-        body {
-            min-height: 100vh;
-            min-height: 100dvh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(150deg, #FFF8F0 0%, #FDE8EF 40%, #F2E0F0 70%, #E8D5F5 100%);
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            overflow: hidden;
-            -webkit-tap-highlight-color: transparent;
+        20% {
+          transform: translateX(-6px);
         }
-
-        /* ── Music Toggle ── */
-        .music-btn {
-            position: fixed;
-            top: 14px;
-            right: 14px;
-            z-index: 100;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            border: 1.5px solid #FFB6C1;
-            background: rgba(255, 248, 240, 0.88);
-            -webkit-backdrop-filter: blur(8px);
-            backdrop-filter: blur(8px);
-            cursor: pointer;
-            font-size: 17px;
-            color: #FF85A1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.3s, transform 0.3s, opacity 0.3s;
-            box-shadow: 0 2px 10px rgba(255, 133, 161, 0.15);
-            line-height: 1;
+        40% {
+          transform: translateX(6px);
         }
-
-        .music-btn:hover {
-            background: #FFE8EE;
-            transform: scale(1.1);
+        60% {
+          transform: translateX(-5px);
         }
-
-        .music-btn.muted {
-            opacity: 0.5;
+        80% {
+          transform: translateX(5px);
         }
+      }
 
-        .music-btn.hidden {
-            opacity: 0;
-            pointer-events: none;
+      /* ── Card Scene ── */
+      .card-scene {
+        perspective: 1600px;
+        width: 88%;
+        max-width: 460px;
+        height: 70vh;
+        max-height: 700px;
+        animation: scene-enter 1s ease-out both;
+      }
+
+      @keyframes scene-enter {
+        from {
+          opacity: 0;
+          transform: scale(0.93) translateY(16px);
         }
-
-        .secret-flowers {
-            position: fixed;
-            top: 14px;
-            left: 14px;
-            z-index: 99;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
         }
+      }
 
-        .flower-icon-btn {
-            border: none;
-            background: transparent;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            padding: 0;
-            width: 24px;
-            height: 24px;
-            line-height: 1;
-            font-size: 24px;
-            transition: transform 0.2s ease, opacity 0.2s ease;
+      .card {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: pointer;
+      }
+
+      .card.is-open {
+        transform: rotateY(180deg);
+      }
+
+      .card-face {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        border-radius: 14px;
+        overflow: hidden;
+      }
+
+      .card-border {
+        border: 1.5px solid #ffb6c1;
+        box-shadow:
+          0 0 0 4px #fff8f0,
+          0 0 0 5.5px rgba(255, 182, 193, 0.55),
+          0 10px 40px rgba(255, 133, 161, 0.12),
+          0 2px 10px rgba(0, 0, 0, 0.04);
+      }
+
+      /* ═══════ FRONT COVER ═══════ */
+      .card-front {
+        background:
+          radial-gradient(
+            circle,
+            rgba(255, 133, 161, 0.12) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            155deg,
+            #fff0f3 0%,
+            #ffd6e0 35%,
+            #ffc0cb 65%,
+            #ffb6c1 100%
+          );
+        background-size:
+          15px 15px,
+          100% 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+      }
+
+      .cover-ornament {
+        position: absolute;
+        top: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 11px;
+        color: rgba(255, 133, 161, 0.3);
+        letter-spacing: 8px;
+      }
+
+      .rose-wrap {
+        margin-bottom: 24px;
+        filter: drop-shadow(0 6px 14px rgba(255, 133, 161, 0.22));
+        animation: gentle-hover 4s ease-in-out infinite;
+      }
+
+      @keyframes gentle-hover {
+        0%,
+        100% {
+          transform: translateY(0);
         }
-
-        .flower-icon-btn:hover {
-            transform: scale(1.08);
+        50% {
+          transform: translateY(-7px);
         }
+      }
 
-        .flower-icon-btn:not(.flower-pink-btn) {
-            cursor: default;
+      .cover-lines {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+      }
+
+      .tap-text {
+        font-family: "Dancing Script", cursive;
+        font-size: 16px;
+        color: #c97088;
+        animation: pulse-glow 2.5s ease-in-out infinite;
+        letter-spacing: 0.8px;
+      }
+
+      @keyframes pulse-glow {
+        0%,
+        100% {
+          opacity: 0.3;
         }
-
-        .flower-red { color: #E85D5D; }
-        .flower-yellow { color: #E8B93E; }
-        .flower-pink { color: #FF85A1; }
-
-        body.locked .card-scene,
-        body.locked .music-btn,
-        body.locked .secret-flowers {
-            pointer-events: none;
-            -webkit-user-select: none;
-            user-select: none;
+        50% {
+          opacity: 0.95;
         }
+      }
 
-        body.locked .card-scene {
-            filter: blur(3px);
-            opacity: 0.7;
+      .cover-footer {
+        position: absolute;
+        bottom: 16px;
+        right: 20px;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 10.5px;
+        font-style: italic;
+        color: rgba(170, 95, 115, 0.4);
+        letter-spacing: 0.3px;
+      }
+
+      /* ═══════ BACK (INSIDE) ═══════ */
+      .card-back {
+        transform: rotateY(180deg);
+        background:
+          radial-gradient(
+            ellipse at 50% 0%,
+            rgba(255, 200, 210, 0.15) 0%,
+            transparent 60%
+          ),
+          linear-gradient(180deg, #fff8f0 0%, #fffaf6 50%, #fff5ee 100%);
+      }
+
+      .inside-scroll {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow-y: auto;
+        padding: 38px 26px 56px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .inside-scroll::-webkit-scrollbar {
+        display: none;
+      }
+
+      .title-area {
+        text-align: center;
+        margin-bottom: 6px;
+        min-height: 2.2em;
+        position: sticky;
+        top: 0;
+        z-index: 6;
+        padding: 8px 0 4px;
+        background: linear-gradient(
+          180deg,
+          #fffaf6 75%,
+          rgba(255, 250, 246, 0)
+        );
+      }
+
+      .typewriter-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(21px, 5.2vw, 30px);
+        font-weight: 700;
+        color: #c46a7e;
+        line-height: 1.35;
+        display: inline;
+      }
+
+      .tw-cursor {
+        display: inline-block;
+        width: 2px;
+        height: 0.95em;
+        background: #ff85a1;
+        margin-left: 2px;
+        vertical-align: text-bottom;
+        animation: blink-cursor 0.7s step-end infinite;
+      }
+
+      @keyframes blink-cursor {
+        0%,
+        100% {
+          opacity: 1;
         }
-
-        body.locked .music-btn,
-        body.locked .secret-flowers {
-            opacity: 0.2;
+        50% {
+          opacity: 0;
         }
+      }
 
-        .password-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 300;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            background: linear-gradient(155deg, rgba(255, 248, 240, 0.95), rgba(255, 214, 224, 0.9), rgba(232, 213, 245, 0.9));
-            transition: opacity 0.35s ease, visibility 0.35s ease;
+      .divider {
+        text-align: center;
+        color: #dda8b8;
+        font-size: 18px;
+        margin: 14px 0 22px;
+        opacity: 0;
+        transition: opacity 0.8s ease 0.15s;
+        position: sticky;
+        top: 52px;
+        z-index: 5;
+        padding: 2px 0 10px;
+        background: linear-gradient(
+          180deg,
+          #fffaf6 70%,
+          rgba(255, 250, 246, 0)
+        );
+      }
+
+      .divider.show {
+        opacity: 1;
+      }
+
+      .title-dots {
+        display: inline-block;
+        min-width: 24px;
+        margin-left: 2px;
+        color: #c46a7e;
+        font-size: clamp(22px, 5.4vw, 30px);
+        letter-spacing: 2px;
+        vertical-align: baseline;
+      }
+
+      .divider-line {
+        display: inline-block;
+        width: 36px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #dda8b8, transparent);
+        vertical-align: middle;
+        margin: 0 10px;
+      }
+
+      .message-text {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(15.5px, 3.8vw, 18.5px);
+        line-height: 1.9;
+        color: #6b5260;
+        text-align: center;
+        white-space: pre-line;
+        margin-bottom: 32px;
+      }
+
+      .sender-area {
+        text-align: center;
+        padding-top: 16px;
+      }
+
+      .sender-inner {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .sender-dash {
+        width: 28px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #d4a0b3, transparent);
+      }
+
+      .sender-name {
+        font-family: "Dancing Script", cursive;
+        font-size: clamp(19px, 4.8vw, 25px);
+        font-weight: 700;
+        color: #cc6f85;
+        letter-spacing: 0.5px;
+      }
+
+      .voice-tip {
+        margin-top: 14px;
+        text-align: center;
+        font-family: "Playfair Display", serif;
+        font-size: clamp(24px, 6vw, 33px);
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        color: #c2748b;
+        opacity: 0;
+        transform: translateY(8px);
+        transition:
+          opacity 0.5s ease,
+          transform 0.5s ease;
+      }
+
+      .voice-tip.show {
+        opacity: 0.95;
+        transform: translateY(0);
+      }
+
+      /* ── Reveal on Scroll ── */
+      .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+
+      .reveal.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ── Petals ── */
+      .petals-layer {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 5;
+      }
+
+      .petal {
+        position: absolute;
+        top: -18px;
+        opacity: 0;
+      }
+
+      .petal-dot {
+        display: block;
+        background: var(--pc, #ffb6c1);
+        border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        opacity: 0.6;
+      }
+
+      .voice-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(102, 70, 86, 0.24);
+        z-index: 210;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.25s ease,
+          visibility 0.25s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+
+      .voice-modal-backdrop.show {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .voice-modal {
+        width: min(90vw, 320px);
+        border-radius: 14px;
+        border: 1.5px solid #f0b4c5;
+        background: #fffaf6;
+        box-shadow: 0 14px 40px rgba(110, 73, 90, 0.16);
+        padding: 16px;
+      }
+
+      .voice-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .voice-head strong {
+        color: #be647d;
+        font-weight: 600;
+        font-family: "Playfair Display", serif;
+      }
+
+      .voice-close {
+        border: none;
+        background: transparent;
+        color: #c5788e;
+        cursor: pointer;
+        font-size: 21px;
+        line-height: 1;
+      }
+
+      .voice-player {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 4px;
+      }
+
+      .voice-play-btn {
+        flex-shrink: 0;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 1px solid #f2b8c7;
+        background: #ffeef3;
+        color: #b95c76;
+        font-size: 18px;
+        line-height: 1;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          transform 0.2s ease,
+          background 0.2s ease;
+      }
+
+      .voice-play-btn:hover {
+        transform: scale(1.05);
+        background: #ffe1ea;
+      }
+
+      .voice-seek-wrap {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .voice-seek {
+        width: 100%;
+        height: 6px;
+        margin: 0;
+        accent-color: #e88aa3;
+        cursor: pointer;
+      }
+
+      .voice-times {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 4px;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 13px;
+        color: #a86b7d;
+      }
+
+      .voice-err {
+        margin-top: 8px;
+        font-size: 13px;
+        color: #c5788e;
+        text-align: center;
+        min-height: 1.2em;
+      }
+
+      @keyframes fall {
+        0% {
+          transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+          opacity: 0;
         }
-
-        .password-overlay.hidden {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
+        6% {
+          opacity: var(--po, 0.65);
         }
-
-        .pass-card {
-            width: min(92vw, 370px);
-            border-radius: 14px;
-            border: 1.5px solid #FFB6C1;
-            background: rgba(255, 248, 240, 0.9);
-            box-shadow: 0 0 0 4px #FFF8F0, 0 0 0 5.5px rgba(255, 182, 193, 0.45), 0 12px 26px rgba(255, 133, 161, 0.12);
-            padding: 18px 16px 16px;
-            text-align: center;
+        30% {
+          transform: translateY(30%) translateX(var(--sx, 14px)) rotate(110deg)
+            scale(0.95);
         }
-
-        .pass-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 21px;
-            color: #bf6078;
-            letter-spacing: 0.3px;
+        60% {
+          transform: translateY(60%) translateX(calc(var(--sx, 14px) * -0.7))
+            rotate(230deg) scale(0.9);
         }
-
-        .pass-hint {
-            margin-top: 4px;
-            font-family: 'Dancing Script', cursive;
-            color: rgba(191, 96, 120, 0.7);
-            font-size: 18px;
+        88% {
+          opacity: calc(var(--po, 0.65) * 0.6);
         }
-
-        .pass-output {
-            margin-top: 12px;
-            min-height: 28px;
-            font-size: 21px;
-            letter-spacing: 5px;
-            color: #c26a83;
+        100% {
+          transform: translateY(calc(70vh + 30px)) translateX(var(--sx, 14px))
+            rotate(400deg) scale(0.85);
+          opacity: 0;
         }
+      }
 
-        .pass-status {
-            margin-top: 5px;
-            min-height: 20px;
-            color: #ca7c92;
-            font-size: 14px;
-        }
-
-        .pass-grid {
-            margin-top: 12px;
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 8px;
-        }
-
-        .key-btn {
-            border: 1px solid #f6b8c7;
-            border-radius: 10px;
-            background: #fff6f2;
-            color: #bb6078;
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 19px;
-            height: 45px;
-            cursor: pointer;
-            transition: transform 0.18s ease, background 0.18s ease;
-        }
-
-        .key-btn:hover {
-            transform: translateY(-1px);
-            background: #ffe8ef;
-        }
-
-        .key-btn.action {
-            font-size: 16px;
-            font-weight: 600;
-        }
-
-        .shake {
-            animation: pass-shake 0.33s ease-in-out;
-        }
-
-        @keyframes pass-shake {
-            0%, 100% { transform: translateX(0); }
-            20% { transform: translateX(-6px); }
-            40% { transform: translateX(6px); }
-            60% { transform: translateX(-5px); }
-            80% { transform: translateX(5px); }
-        }
-
-        /* ── Card Scene ── */
-        .card-scene {
-            perspective: 1600px;
-            width: 88%;
-            max-width: 460px;
-            height: 70vh;
-            max-height: 700px;
-            animation: scene-enter 1s ease-out both;
-        }
-
-        @keyframes scene-enter {
-            from {
-                opacity: 0;
-                transform: scale(0.93) translateY(16px);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-            }
-        }
-
-        .card {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            transform-style: preserve-3d;
-            transition: transform 0.9s cubic-bezier(0.4, 0.0, 0.2, 1);
-            cursor: pointer;
-        }
-
-        .card.is-open {
-            transform: rotateY(180deg);
-        }
-
-        .card-face {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            -webkit-backface-visibility: hidden;
-            backface-visibility: hidden;
-            border-radius: 14px;
-            overflow: hidden;
-        }
-
-        .card-border {
-            border: 1.5px solid #FFB6C1;
-            box-shadow:
-                0 0 0 4px #FFF8F0,
-                0 0 0 5.5px rgba(255, 182, 193, 0.55),
-                0 10px 40px rgba(255, 133, 161, 0.12),
-                0 2px 10px rgba(0, 0, 0, 0.04);
-        }
-
-        /* ═══════ FRONT COVER ═══════ */
-        .card-front {
-            background:
-                radial-gradient(circle, rgba(255, 133, 161, 0.12) 1px, transparent 1px),
-                linear-gradient(155deg, #FFF0F3 0%, #FFD6E0 35%, #FFC0CB 65%, #FFB6C1 100%);
-            background-size: 15px 15px, 100% 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            z-index: 2;
-        }
-
-        .cover-ornament {
-            position: absolute;
-            top: 22px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 11px;
-            color: rgba(255, 133, 161, 0.3);
-            letter-spacing: 8px;
-        }
-
-        .rose-wrap {
-            margin-bottom: 24px;
-            filter: drop-shadow(0 6px 14px rgba(255, 133, 161, 0.22));
-            animation: gentle-hover 4s ease-in-out infinite;
-        }
-
-        @keyframes gentle-hover {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-7px); }
-        }
-
-        .cover-lines {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            width: 100%;
-        }
-
-        .tap-text {
-            font-family: 'Dancing Script', cursive;
-            font-size: 16px;
-            color: #c97088;
-            animation: pulse-glow 2.5s ease-in-out infinite;
-            letter-spacing: 0.8px;
-        }
-
-        @keyframes pulse-glow {
-            0%, 100% { opacity: 0.3; }
-            50% { opacity: 0.95; }
-        }
-
-        .cover-footer {
-            position: absolute;
-            bottom: 16px;
-            right: 20px;
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 10.5px;
-            font-style: italic;
-            color: rgba(170, 95, 115, 0.4);
-            letter-spacing: 0.3px;
-        }
-
-        /* ═══════ BACK (INSIDE) ═══════ */
-        .card-back {
-            transform: rotateY(180deg);
-            background:
-                radial-gradient(ellipse at 50% 0%, rgba(255, 200, 210, 0.15) 0%, transparent 60%),
-                linear-gradient(180deg, #FFF8F0 0%, #FFFAF6 50%, #FFF5EE 100%);
-        }
-
+      /* ── Responsive ── */
+      @media (max-width: 400px) {
         .inside-scroll {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            overflow-y: auto;
-            padding: 38px 26px 56px;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
+          padding: 28px 18px 44px;
         }
-
-        .inside-scroll::-webkit-scrollbar {
-            display: none;
+        .card-face {
+          border-radius: 10px;
         }
+      }
 
-        .title-area {
-            text-align: center;
-            margin-bottom: 6px;
-            min-height: 2.2em;
-            position: sticky;
-            top: 0;
-            z-index: 6;
-            padding: 8px 0 4px;
-            background: linear-gradient(180deg, #fffaf6 75%, rgba(255, 250, 246, 0));
+      @media (min-width: 768px) {
+        .card-scene {
+          max-width: 500px;
         }
-
-        .typewriter-title {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(21px, 5.2vw, 30px);
-            font-weight: 700;
-            color: #c46a7e;
-            line-height: 1.35;
-            display: inline;
-        }
-
-        .tw-cursor {
-            display: inline-block;
-            width: 2px;
-            height: 0.95em;
-            background: #FF85A1;
-            margin-left: 2px;
-            vertical-align: text-bottom;
-            animation: blink-cursor 0.7s step-end infinite;
-        }
-
-        @keyframes blink-cursor {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
-        .divider {
-            text-align: center;
-            color: #dda8b8;
-            font-size: 18px;
-            margin: 14px 0 22px;
-            opacity: 0;
-            transition: opacity 0.8s ease 0.15s;
-            position: sticky;
-            top: 52px;
-            z-index: 5;
-            padding: 2px 0 10px;
-            background: linear-gradient(180deg, #fffaf6 70%, rgba(255, 250, 246, 0));
-        }
-
-        .divider.show { opacity: 1; }
-
-        .title-dots {
-            display: inline-block;
-            min-width: 24px;
-            margin-left: 2px;
-            color: #c46a7e;
-            font-size: clamp(22px, 5.4vw, 30px);
-            letter-spacing: 2px;
-            vertical-align: baseline;
-        }
-
-        .divider-line {
-            display: inline-block;
-            width: 36px;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, #dda8b8, transparent);
-            vertical-align: middle;
-            margin: 0 10px;
-        }
-
-        .message-text {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(15.5px, 3.8vw, 18.5px);
-            line-height: 1.9;
-            color: #6b5260;
-            text-align: center;
-            white-space: pre-line;
-            margin-bottom: 32px;
-        }
-
-        .sender-area {
-            text-align: center;
-            padding-top: 16px;
-        }
-
-        .sender-inner {
-            display: inline-flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .sender-dash {
-            width: 28px;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, #d4a0b3, transparent);
-        }
-
-        .sender-name {
-            font-family: 'Dancing Script', cursive;
-            font-size: clamp(19px, 4.8vw, 25px);
-            font-weight: 700;
-            color: #cc6f85;
-            letter-spacing: 0.5px;
-        }
-
-        .voice-tip {
-            margin-top: 14px;
-            text-align: center;
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(24px, 6vw, 33px);
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            color: #c2748b;
-            opacity: 0;
-            transform: translateY(8px);
-            transition: opacity 0.5s ease, transform 0.5s ease;
-        }
-
-        .voice-tip.show {
-            opacity: 0.95;
-            transform: translateY(0);
-        }
-
-        /* ── Reveal on Scroll ── */
-        .reveal {
-            opacity: 0;
-            transform: translateY(16px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
-
-        .reveal.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* ── Petals ── */
-        .petals-layer {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            overflow: hidden;
-            z-index: 5;
-        }
-
-        .petal {
-            position: absolute;
-            top: -18px;
-            opacity: 0;
-        }
-
-        .petal-dot {
-            display: block;
-            background: var(--pc, #FFB6C1);
-            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-            opacity: 0.6;
-        }
-
-        .voice-modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(102, 70, 86, 0.24);
-            z-index: 210;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.25s ease, visibility 0.25s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-
-        .voice-modal-backdrop.show {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .voice-modal {
-            width: min(90vw, 320px);
-            border-radius: 14px;
-            border: 1.5px solid #f0b4c5;
-            background: #fffaf6;
-            box-shadow: 0 14px 40px rgba(110, 73, 90, 0.16);
-            padding: 16px;
-        }
-
-        .voice-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 10px;
-        }
-
-        .voice-head strong {
-            color: #be647d;
-            font-weight: 600;
-            font-family: 'Playfair Display', serif;
-        }
-
-        .voice-close {
-            border: none;
-            background: transparent;
-            color: #c5788e;
-            cursor: pointer;
-            font-size: 21px;
-            line-height: 1;
-        }
-
-        .voice-player {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-top: 4px;
-        }
-
-        .voice-play-btn {
-            flex-shrink: 0;
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            border: 1px solid #f2b8c7;
-            background: #ffeef3;
-            color: #b95c76;
-            font-size: 18px;
-            line-height: 1;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.2s ease, background 0.2s ease;
-        }
-
-        .voice-play-btn:hover {
-            transform: scale(1.05);
-            background: #ffe1ea;
-        }
-
-        .voice-seek-wrap {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .voice-seek {
-            width: 100%;
-            height: 6px;
-            margin: 0;
-            accent-color: #e88aa3;
-            cursor: pointer;
-        }
-
-        .voice-times {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 4px;
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 13px;
-            color: #a86b7d;
-        }
-
-        .voice-err {
-            margin-top: 8px;
-            font-size: 13px;
-            color: #c5788e;
-            text-align: center;
-            min-height: 1.2em;
-        }
-
-        @keyframes fall {
-            0% {
-                transform: translateY(0) translateX(0) rotate(0deg) scale(1);
-                opacity: 0;
-            }
-            6% { opacity: var(--po, 0.65); }
-            30% { transform: translateY(30%) translateX(var(--sx, 14px)) rotate(110deg) scale(0.95); }
-            60% { transform: translateY(60%) translateX(calc(var(--sx, 14px) * -0.7)) rotate(230deg) scale(0.9); }
-            88% { opacity: calc(var(--po, 0.65) * 0.6); }
-            100% {
-                transform: translateY(calc(70vh + 30px)) translateX(var(--sx, 14px)) rotate(400deg) scale(0.85);
-                opacity: 0;
-            }
-        }
-
-        /* ── Responsive ── */
-        @media (max-width: 400px) {
-            .inside-scroll { padding: 28px 18px 44px; }
-            .card-face { border-radius: 10px; }
-        }
-
-        @media (min-width: 768px) {
-            .card-scene { max-width: 500px; }
-        }
+      }
     </style>
-</head>
-<body class="locked">
-
-    <button class="music-btn muted hidden" id="musicBtn" aria-label="Bật/tắt nhạc">♪</button>
+  </head>
+  <body class="locked">
+    <button
+      class="music-btn muted hidden"
+      id="musicBtn"
+      aria-label="Bật/tắt nhạc"
+    >
+      ♪
+    </button>
     <div class="secret-flowers" aria-label="Các bông hoa bí mật">
-        <button class="flower-icon-btn flower-red" type="button" aria-label="Hoa đỏ">✿</button>
-        <button class="flower-icon-btn flower-yellow" type="button" aria-label="Hoa vàng">✿</button>
-        <button class="flower-icon-btn flower-pink flower-pink-btn" id="secretFlowerBtn" type="button" aria-label="Hoa hồng bí mật">✿</button>
+      <button
+        class="flower-icon-btn flower-red"
+        type="button"
+        aria-label="Hoa đỏ"
+      >
+        ✿
+      </button>
+      <button
+        class="flower-icon-btn flower-yellow"
+        type="button"
+        aria-label="Hoa vàng"
+      >
+        ✿
+      </button>
+      <button
+        class="flower-icon-btn flower-pink flower-pink-btn"
+        id="secretFlowerBtn"
+        type="button"
+        aria-label="Hoa hồng bí mật"
+      >
+        ✿
+      </button>
     </div>
     <audio id="bgMusic" loop preload="none"></audio>
     <audio id="voiceAudio" preload="metadata"></audio>
 
     <div class="password-overlay" id="passwordOverlay">
-        <div class="pass-card" id="passCard">
-            <p class="pass-title">Mật khẩu</p>
-            <p class="pass-hint">hint: h***y</p>
-            <p class="pass-output" id="passOutput">_ _ _ _ _</p>
-            <p class="pass-status" id="passStatus">Chọn các nút để nhập</p>
-            <div class="pass-grid" id="passGrid">
-                <button class="key-btn" data-key="y">y</button>
-                <button class="key-btn" data-key="i">i</button>
-                <button class="key-btn" data-key="u">u</button>
-                <button class="key-btn" data-key="n">n</button>
-                <button class="key-btn" data-key="e">e</button>
-                <button class="key-btn" data-key="h">h</button>
-                <button class="key-btn" data-key="z">z</button>
-                <button class="key-btn" data-key="a">a</button>
-                <button class="key-btn" data-key="r">r</button>
-                <button class="key-btn" data-key="t">t</button>
-                <button class="key-btn action" data-action="delete">⌫</button>
-                <button class="key-btn action" data-action="enter">Enter</button>
-            </div>
+      <div class="pass-card" id="passCard">
+        <p class="pass-title">Mật khẩu</p>
+        <p class="pass-hint">hint: h***y</p>
+        <p class="pass-output" id="passOutput">_ _ _ _ _</p>
+        <p class="pass-status" id="passStatus">Chọn các nút để nhập</p>
+        <div class="pass-grid" id="passGrid">
+          <button class="key-btn" data-key="y">y</button>
+          <button class="key-btn" data-key="i">i</button>
+          <button class="key-btn" data-key="u">u</button>
+          <button class="key-btn" data-key="n">n</button>
+          <button class="key-btn" data-key="e">e</button>
+          <button class="key-btn" data-key="h">h</button>
+          <button class="key-btn" data-key="z">z</button>
+          <button class="key-btn" data-key="a">a</button>
+          <button class="key-btn" data-key="r">r</button>
+          <button class="key-btn" data-key="t">t</button>
+          <button class="key-btn action" data-action="delete">⌫</button>
+          <button class="key-btn action" data-action="enter">Enter</button>
         </div>
+      </div>
     </div>
 
     <div class="voice-modal-backdrop" id="voiceBackdrop">
-        <div class="voice-modal">
-            <div class="voice-head">
-                <strong>Mắc kể chiện</strong>
-                <button class="voice-close" id="voiceClose" aria-label="Đóng">&times;</button>
-            </div>
-            <div class="voice-player">
-                <button type="button" class="voice-play-btn" id="voicePlay" aria-label="Phát">▶</button>
-                <div class="voice-seek-wrap">
-                    <input type="range" class="voice-seek" id="voiceSeek" min="0" max="100" value="0" step="0.01" aria-label="Tua thời gian"/>
-                    <div class="voice-times">
-                        <span id="voiceTimeCur">0:00</span>
-                        <span id="voiceTimeEnd">0:00</span>
-                    </div>
-                </div>
-            </div>
-            <p class="voice-err" id="voiceErr" aria-live="polite"></p>
+      <div class="voice-modal">
+        <div class="voice-head">
+          <strong>Mắc kể chiện</strong>
+          <button class="voice-close" id="voiceClose" aria-label="Đóng">
+            &times;
+          </button>
         </div>
+        <div class="voice-player">
+          <button
+            type="button"
+            class="voice-play-btn"
+            id="voicePlay"
+            aria-label="Phát"
+          >
+            ▶
+          </button>
+          <div class="voice-seek-wrap">
+            <input
+              type="range"
+              class="voice-seek"
+              id="voiceSeek"
+              min="0"
+              max="100"
+              value="0"
+              step="0.01"
+              aria-label="Tua thời gian"
+            />
+            <div class="voice-times">
+              <span id="voiceTimeCur">0:00</span>
+              <span id="voiceTimeEnd">0:00</span>
+            </div>
+          </div>
+        </div>
+        <p class="voice-err" id="voiceErr" aria-live="polite"></p>
+      </div>
     </div>
 
     <div class="card-scene">
-        <div class="card" id="card">
+      <div class="card" id="card">
+        <!-- ═══ FRONT COVER ═══ -->
+        <div class="card-face card-border card-front">
+          <span class="cover-ornament">✦ ✦ ✦</span>
 
-            <!-- ═══ FRONT COVER ═══ -->
-            <div class="card-face card-border card-front">
-                <span class="cover-ornament">✦ ✦ ✦</span>
+          <svg
+            class="rose-wrap"
+            viewBox="0 0 100 124"
+            width="88"
+            height="109"
+            aria-hidden="true"
+          >
+            <defs>
+              <radialGradient id="rg1" cx="50%" cy="40%" r="50%">
+                <stop offset="0%" stop-color="#FF85A1" stop-opacity="0.8" />
+                <stop offset="100%" stop-color="#FFC0CB" stop-opacity="0.3" />
+              </radialGradient>
+            </defs>
+            <g transform="translate(50,44)">
+              <ellipse
+                rx="21"
+                ry="16"
+                fill="#FFC0CB"
+                opacity="0.4"
+                transform="rotate(0)"
+              />
+              <ellipse
+                rx="19"
+                ry="14"
+                fill="#FFB6C1"
+                opacity="0.45"
+                transform="rotate(72)"
+              />
+              <ellipse
+                rx="19"
+                ry="14"
+                fill="#FFC0CB"
+                opacity="0.4"
+                transform="rotate(144)"
+              />
+              <ellipse
+                rx="17"
+                ry="13"
+                fill="#FFB6C1"
+                opacity="0.45"
+                transform="rotate(216)"
+              />
+              <ellipse
+                rx="17"
+                ry="13"
+                fill="#FFC0CB"
+                opacity="0.4"
+                transform="rotate(288)"
+              />
+              <ellipse
+                rx="13"
+                ry="10"
+                fill="#FF85A1"
+                opacity="0.5"
+                transform="rotate(30)"
+              />
+              <ellipse
+                rx="12"
+                ry="9"
+                fill="#FF85A1"
+                opacity="0.45"
+                transform="rotate(150)"
+              />
+              <ellipse
+                rx="12"
+                ry="9"
+                fill="#FFB6C1"
+                opacity="0.5"
+                transform="rotate(270)"
+              />
+              <circle r="7" fill="url(#rg1)" opacity="0.75" />
+              <circle r="3.5" fill="#e8607a" opacity="0.45" />
+            </g>
+            <path
+              d="M50,60 Q49,78 48,104"
+              stroke="#8dbb8b"
+              stroke-width="2"
+              fill="none"
+              stroke-linecap="round"
+            />
+            <path
+              d="M48,80 Q38,72 36,77 Q42,78 48,80"
+              fill="#8dbb8b"
+              opacity="0.65"
+            />
+            <path
+              d="M49,93 Q59,85 61,90 Q55,91 49,93"
+              fill="#8dbb8b"
+              opacity="0.65"
+            />
+          </svg>
 
-                <svg class="rose-wrap" viewBox="0 0 100 124" width="88" height="109" aria-hidden="true">
-                    <defs>
-                        <radialGradient id="rg1" cx="50%" cy="40%" r="50%">
-                            <stop offset="0%" stop-color="#FF85A1" stop-opacity="0.8"/>
-                            <stop offset="100%" stop-color="#FFC0CB" stop-opacity="0.3"/>
-                        </radialGradient>
-                    </defs>
-                    <g transform="translate(50,44)">
-                        <ellipse rx="21" ry="16" fill="#FFC0CB" opacity="0.4" transform="rotate(0)"/>
-                        <ellipse rx="19" ry="14" fill="#FFB6C1" opacity="0.45" transform="rotate(72)"/>
-                        <ellipse rx="19" ry="14" fill="#FFC0CB" opacity="0.4" transform="rotate(144)"/>
-                        <ellipse rx="17" ry="13" fill="#FFB6C1" opacity="0.45" transform="rotate(216)"/>
-                        <ellipse rx="17" ry="13" fill="#FFC0CB" opacity="0.4" transform="rotate(288)"/>
-                        <ellipse rx="13" ry="10" fill="#FF85A1" opacity="0.5" transform="rotate(30)"/>
-                        <ellipse rx="12" ry="9" fill="#FF85A1" opacity="0.45" transform="rotate(150)"/>
-                        <ellipse rx="12" ry="9" fill="#FFB6C1" opacity="0.5" transform="rotate(270)"/>
-                        <circle r="7" fill="url(#rg1)" opacity="0.75"/>
-                        <circle r="3.5" fill="#e8607a" opacity="0.45"/>
-                    </g>
-                    <path d="M50,60 Q49,78 48,104" stroke="#8dbb8b" stroke-width="2" fill="none" stroke-linecap="round"/>
-                    <path d="M48,80 Q38,72 36,77 Q42,78 48,80" fill="#8dbb8b" opacity="0.65"/>
-                    <path d="M49,93 Q59,85 61,90 Q55,91 49,93" fill="#8dbb8b" opacity="0.65"/>
-                </svg>
-
-                <div class="cover-lines" id="coverLines">
-                    <p class="tap-text" id="tapLine">chạm vào anh đi</p>
-                    <span class="cover-footer" id="thanksLine">cảm ơn Híu 🌸</span>
-                </div>
-            </div>
-
-            <!-- ═══ BACK (INSIDE) ═══ -->
-            <div class="card-face card-border card-back">
-                <div class="inside-scroll" id="insideScroll">
-                    <div class="title-area">
-                        <span class="typewriter-title" id="twTitle"></span>
-                        <span class="title-dots" id="titleDots"></span>
-                    </div>
-                    <div class="divider" id="divider">
-                        <span class="divider-line"></span>
-                        <span>❦</span>
-                        <span class="divider-line"></span>
-                    </div>
-                    <div class="message-text reveal" id="msgEl"></div>
-                    <div class="sender-area reveal" id="senderArea">
-                        <div class="sender-inner">
-                            <span class="sender-dash"></span>
-                            <span class="sender-name" id="senderEl"></span>
-                            <span class="sender-dash"></span>
-                        </div>
-                    </div>
-                    <p class="voice-tip" id="voiceTip">Happy our last Anniversary</p>
-                </div>
-                <div class="petals-layer" id="petalsLayer"></div>
-            </div>
-
+          <div class="cover-lines" id="coverLines">
+            <p class="tap-text" id="tapLine">chạm vào anh đi</p>
+            <span class="cover-footer" id="thanksLine">cảm ơn Híu 🌸</span>
+          </div>
         </div>
+
+        <!-- ═══ BACK (INSIDE) ═══ -->
+        <div class="card-face card-border card-back">
+          <div class="inside-scroll" id="insideScroll">
+            <div class="title-area">
+              <span class="typewriter-title" id="twTitle"></span>
+              <span class="title-dots" id="titleDots"></span>
+            </div>
+            <div class="divider" id="divider">
+              <span class="divider-line"></span>
+              <span>❦</span>
+              <span class="divider-line"></span>
+            </div>
+            <div class="message-text reveal" id="msgEl"></div>
+            <div class="sender-area reveal" id="senderArea">
+              <div class="sender-inner">
+                <span class="sender-dash"></span>
+                <span class="sender-name" id="senderEl"></span>
+                <span class="sender-dash"></span>
+              </div>
+            </div>
+            <p class="voice-tip" id="voiceTip">Happy our last Anniversary</p>
+          </div>
+          <div class="petals-layer" id="petalsLayer"></div>
+        </div>
+      </div>
     </div>
 
     <script>
-    (function () {
+      (function () {
         // ✏️ CHỈNH NỘI DUNG Ở ĐÂY ─────────────────────────────────────
-        var PASSWORD = 'hiuzy';
-        var BG_MUSIC_URL = './cover.mp3';
-        var VOICE_URL = './ghiam.m4a';
-        var TITLE_BASE = 'Happy our';
-        var SENDER = 'Zy';
+        var PASSWORD = "hiuzy";
+        var BG_MUSIC_URL = "./cover.mp3";
+        var VOICE_URL = "./ghiam.m4a";
+        var TITLE_BASE = "Happy our";
+        var SENDER = "Zy";
         var LETTER = `Hai hai hai haiii
 
 Lại là Zy đâyyyyy
 
-Nhanh nhị, nhoắng cái đã iu nhau được hơn 1 năm, cụ thể là 1 năm, và gần 1 tháng...
+Nhanh nhị, nhoắng cái đã iu nhau được hơn 1 năm, cụ thể là 1 năm, và gần 2 tháng...
 Zy cảm ơn Híu đã chọn ở bên Zy, cùng trải qua những ngày chông gai cùng Zy, ăn mí Zy ngụ mới Zy đợi Zy ~~~
 Nhớ ngày nào đi đón còn phải để thành viên HĐQT ra xem mắt buổi first date trên Hà Nụi, trời thì mưa vòng vòng xong cuối cùng chọn ôm nhau xem phim, nhưng rồi vẫn phải về vì đi với trai lạ gia đình không yên tâm, mà nay đã hơn 1 năm ròi.
 1 năm iu nhau thì lấy mất của Híu 6 tháng yêu xa rùi, huhu tệ quá chứ
@@ -806,32 +1025,32 @@ Thư dài quó. Zy dừng ở đây nhó... Bai bai nốt chu sa, bai bai bạch
 Zỡn thui, Híu ấn vào bông hoa màu hồng trên cùng đii`;
         // ────────────────────────────────────────────────────────────────
 
-        var card = document.getElementById('card');
-        var twTitle = document.getElementById('twTitle');
-        var titleDots = document.getElementById('titleDots');
-        var divider = document.getElementById('divider');
-        var msgEl = document.getElementById('msgEl');
-        var senderEl = document.getElementById('senderEl');
-        var senderArea = document.getElementById('senderArea');
-        var voiceTip = document.getElementById('voiceTip');
-        var petalsLayer = document.getElementById('petalsLayer');
-        var insideScroll = document.getElementById('insideScroll');
-        var musicBtn = document.getElementById('musicBtn');
-        var bgMusic = document.getElementById('bgMusic');
-        var voiceAudio = document.getElementById('voiceAudio');
-        var passwordOverlay = document.getElementById('passwordOverlay');
-        var passCard = document.getElementById('passCard');
-        var passOutput = document.getElementById('passOutput');
-        var passStatus = document.getElementById('passStatus');
-        var passGrid = document.getElementById('passGrid');
-        var secretFlowerBtn = document.getElementById('secretFlowerBtn');
-        var voiceBackdrop = document.getElementById('voiceBackdrop');
-        var voiceClose = document.getElementById('voiceClose');
-        var voicePlay = document.getElementById('voicePlay');
-        var voiceSeek = document.getElementById('voiceSeek');
-        var voiceTimeCur = document.getElementById('voiceTimeCur');
-        var voiceTimeEnd = document.getElementById('voiceTimeEnd');
-        var voiceErr = document.getElementById('voiceErr');
+        var card = document.getElementById("card");
+        var twTitle = document.getElementById("twTitle");
+        var titleDots = document.getElementById("titleDots");
+        var divider = document.getElementById("divider");
+        var msgEl = document.getElementById("msgEl");
+        var senderEl = document.getElementById("senderEl");
+        var senderArea = document.getElementById("senderArea");
+        var voiceTip = document.getElementById("voiceTip");
+        var petalsLayer = document.getElementById("petalsLayer");
+        var insideScroll = document.getElementById("insideScroll");
+        var musicBtn = document.getElementById("musicBtn");
+        var bgMusic = document.getElementById("bgMusic");
+        var voiceAudio = document.getElementById("voiceAudio");
+        var passwordOverlay = document.getElementById("passwordOverlay");
+        var passCard = document.getElementById("passCard");
+        var passOutput = document.getElementById("passOutput");
+        var passStatus = document.getElementById("passStatus");
+        var passGrid = document.getElementById("passGrid");
+        var secretFlowerBtn = document.getElementById("secretFlowerBtn");
+        var voiceBackdrop = document.getElementById("voiceBackdrop");
+        var voiceClose = document.getElementById("voiceClose");
+        var voicePlay = document.getElementById("voicePlay");
+        var voiceSeek = document.getElementById("voiceSeek");
+        var voiceTimeCur = document.getElementById("voiceTimeCur");
+        var voiceTimeEnd = document.getElementById("voiceTimeEnd");
+        var voiceErr = document.getElementById("voiceErr");
 
         var timers = [];
         var intervals = [];
@@ -840,452 +1059,466 @@ Zỡn thui, Híu ấn vào bông hoa màu hồng trên cùng đii`;
         var petalsReady = false;
         var musicPlaying = false;
         var insideReady = false;
-        var inputBuffer = '';
+        var inputBuffer = "";
         var pendingBgMusic = null;
         var voiceSeeking = false;
 
-        var hasRealMusic = BG_MUSIC_URL && BG_MUSIC_URL !== 'YOUR_BG_MUSIC_URL';
-        var hasRealVoice = VOICE_URL && VOICE_URL !== 'YOUR_VOICE_RECORDING_URL';
+        var hasRealMusic = BG_MUSIC_URL && BG_MUSIC_URL !== "YOUR_BG_MUSIC_URL";
+        var hasRealVoice =
+          VOICE_URL && VOICE_URL !== "YOUR_VOICE_RECORDING_URL";
 
         if (hasRealMusic) {
-            bgMusic.src = BG_MUSIC_URL;
+          bgMusic.src = BG_MUSIC_URL;
         }
         if (hasRealVoice) {
-            voiceAudio.src = VOICE_URL;
+          voiceAudio.src = VOICE_URL;
         }
 
         function addTimer(fn, ms) {
-            var t = setTimeout(fn, ms);
-            timers.push(t);
+          var t = setTimeout(fn, ms);
+          timers.push(t);
         }
 
         function addInterval(fn, ms) {
-            var it = setInterval(fn, ms);
-            intervals.push(it);
-            return it;
+          var it = setInterval(fn, ms);
+          intervals.push(it);
+          return it;
         }
 
         function clearAllAsync() {
-            timers.forEach(function (t) { clearTimeout(t); });
-            intervals.forEach(function (it) { clearInterval(it); });
-            timers = [];
-            intervals = [];
+          timers.forEach(function (t) {
+            clearTimeout(t);
+          });
+          intervals.forEach(function (it) {
+            clearInterval(it);
+          });
+          timers = [];
+          intervals = [];
         }
 
         function startBgMusic() {
-            if (!hasRealMusic) {
-
-                return;
-            }
-            if (!voiceAudio.paused) {
-
-                return;
-            }
-            if (pendingBgMusic) {
-                clearTimeout(pendingBgMusic);
-                pendingBgMusic = null;
-            }
-            bgMusic.play().then(function () {
-                musicPlaying = true;
-                musicBtn.classList.remove('muted');
-            }).catch(function () {
-                musicPlaying = false;
-                musicBtn.classList.add('muted');
+          if (!hasRealMusic) {
+            return;
+          }
+          if (!voiceAudio.paused) {
+            return;
+          }
+          if (pendingBgMusic) {
+            clearTimeout(pendingBgMusic);
+            pendingBgMusic = null;
+          }
+          bgMusic
+            .play()
+            .then(function () {
+              musicPlaying = true;
+              musicBtn.classList.remove("muted");
+            })
+            .catch(function () {
+              musicPlaying = false;
+              musicBtn.classList.add("muted");
             });
         }
 
         function stopBgMusic() {
-            bgMusic.pause();
-            musicPlaying = false;
-            musicBtn.classList.add('muted');
+          bgMusic.pause();
+          musicPlaying = false;
+          musicBtn.classList.add("muted");
         }
 
         function formatVoiceTime(sec) {
-            if (!isFinite(sec) || sec < 0) {
+          if (!isFinite(sec) || sec < 0) {
+            return "0:00";
+          }
+          var m = Math.floor(sec / 60);
+          var s = Math.floor(sec % 60);
 
-                return '0:00';
-            }
-            var m = Math.floor(sec / 60);
-            var s = Math.floor(sec % 60);
-
-            return m + ':' + (s < 10 ? '0' : '') + s;
+          return m + ":" + (s < 10 ? "0" : "") + s;
         }
 
         function syncVoiceSeekMax() {
-            var d = voiceAudio.duration;
-            if (isFinite(d) && d > 0) {
-                voiceSeek.max = String(d);
-            }
+          var d = voiceAudio.duration;
+          if (isFinite(d) && d > 0) {
+            voiceSeek.max = String(d);
+          }
         }
 
         function updateVoiceTimeUi() {
-            var cur = voiceAudio.currentTime || 0;
-            var dur = voiceAudio.duration;
-            if (!voiceSeeking && isFinite(dur) && dur > 0) {
-                voiceSeek.value = String(cur);
-            }
-            voiceTimeCur.textContent = formatVoiceTime(cur);
-            voiceTimeEnd.textContent = formatVoiceTime(isFinite(dur) ? dur : 0);
+          var cur = voiceAudio.currentTime || 0;
+          var dur = voiceAudio.duration;
+          if (!voiceSeeking && isFinite(dur) && dur > 0) {
+            voiceSeek.value = String(cur);
+          }
+          voiceTimeCur.textContent = formatVoiceTime(cur);
+          voiceTimeEnd.textContent = formatVoiceTime(isFinite(dur) ? dur : 0);
         }
 
         function setVoicePlayIcon(playing) {
-            if (playing) {
-                voicePlay.textContent = '❚❚';
-                voicePlay.setAttribute('aria-label', 'Tạm dừng');
-            } else {
-                voicePlay.textContent = '▶';
-                voicePlay.setAttribute('aria-label', 'Phát');
-            }
+          if (playing) {
+            voicePlay.textContent = "❚❚";
+            voicePlay.setAttribute("aria-label", "Tạm dừng");
+          } else {
+            voicePlay.textContent = "▶";
+            voicePlay.setAttribute("aria-label", "Phát");
+          }
         }
 
         function stopVoice() {
-            voiceAudio.pause();
-            voiceAudio.currentTime = 0;
-            voiceSeek.value = '0';
-            voiceErr.textContent = '';
-            updateVoiceTimeUi();
+          voiceAudio.pause();
+          voiceAudio.currentTime = 0;
+          voiceSeek.value = "0";
+          voiceErr.textContent = "";
+          updateVoiceTimeUi();
         }
 
-        voiceAudio.addEventListener('play', function () {
-            setVoicePlayIcon(true);
+        voiceAudio.addEventListener("play", function () {
+          setVoicePlayIcon(true);
         });
 
-        voiceAudio.addEventListener('pause', function () {
-            setVoicePlayIcon(false);
+        voiceAudio.addEventListener("pause", function () {
+          setVoicePlayIcon(false);
         });
 
-        voiceAudio.addEventListener('loadedmetadata', function () {
-            syncVoiceSeekMax();
+        voiceAudio.addEventListener("loadedmetadata", function () {
+          syncVoiceSeekMax();
+          updateVoiceTimeUi();
+        });
+
+        voiceAudio.addEventListener("durationchange", function () {
+          syncVoiceSeekMax();
+          updateVoiceTimeUi();
+        });
+
+        voiceAudio.addEventListener("timeupdate", function () {
+          if (!voiceSeeking) {
             updateVoiceTimeUi();
+          }
         });
 
-        voiceAudio.addEventListener('durationchange', function () {
-            syncVoiceSeekMax();
-            updateVoiceTimeUi();
+        voiceSeek.addEventListener("pointerdown", function () {
+          voiceSeeking = true;
         });
 
-        voiceAudio.addEventListener('timeupdate', function () {
-            if (!voiceSeeking) {
-                updateVoiceTimeUi();
-            }
+        voiceSeek.addEventListener("pointerup", function () {
+          voiceSeeking = false;
+          updateVoiceTimeUi();
         });
 
-        voiceSeek.addEventListener('pointerdown', function () {
-            voiceSeeking = true;
+        voiceSeek.addEventListener("pointercancel", function () {
+          voiceSeeking = false;
         });
 
-        voiceSeek.addEventListener('pointerup', function () {
-            voiceSeeking = false;
-            updateVoiceTimeUi();
-        });
-
-        voiceSeek.addEventListener('pointercancel', function () {
-            voiceSeeking = false;
-        });
-
-        voiceSeek.addEventListener('input', function () {
-            var t = parseFloat(voiceSeek.value);
-            if (isFinite(t)) {
-                voiceAudio.currentTime = t;
-            }
-            voiceTimeCur.textContent = formatVoiceTime(voiceAudio.currentTime || 0);
+        voiceSeek.addEventListener("input", function () {
+          var t = parseFloat(voiceSeek.value);
+          if (isFinite(t)) {
+            voiceAudio.currentTime = t;
+          }
+          voiceTimeCur.textContent = formatVoiceTime(
+            voiceAudio.currentTime || 0,
+          );
         });
 
         function updatePassOutput() {
-            var circles = '';
-            var i;
-            for (i = 0; i < inputBuffer.length; i++) {
-                circles += '● ';
-            }
-            for (i = inputBuffer.length; i < PASSWORD.length; i++) {
-                circles += '_ ';
-            }
-            passOutput.textContent = circles.trim();
+          var circles = "";
+          var i;
+          for (i = 0; i < inputBuffer.length; i++) {
+            circles += "● ";
+          }
+          for (i = inputBuffer.length; i < PASSWORD.length; i++) {
+            circles += "_ ";
+          }
+          passOutput.textContent = circles.trim();
         }
 
         function markWrongPassword() {
-            passStatus.textContent = 'Sai mật khẩu, thử lại nhé';
-            passCard.classList.remove('shake');
-            void passCard.offsetWidth;
-            passCard.classList.add('shake');
-            inputBuffer = '';
-            updatePassOutput();
+          passStatus.textContent = "Sai mật khẩu, thử lại nhé";
+          passCard.classList.remove("shake");
+          void passCard.offsetWidth;
+          passCard.classList.add("shake");
+          inputBuffer = "";
+          updatePassOutput();
         }
 
         function unlockSite() {
-            isUnlocked = true;
-            document.body.classList.remove('locked');
-            passwordOverlay.classList.add('hidden');
-            musicBtn.classList.remove('hidden');
-            passStatus.textContent = 'Đúng rồi';
-            pendingBgMusic = setTimeout(function () {
-                pendingBgMusic = null;
-                startBgMusic();
-            }, 4000);
+          isUnlocked = true;
+          document.body.classList.remove("locked");
+          passwordOverlay.classList.add("hidden");
+          musicBtn.classList.remove("hidden");
+          passStatus.textContent = "Đúng rồi";
+          pendingBgMusic = setTimeout(function () {
+            pendingBgMusic = null;
+            startBgMusic();
+          }, 4000);
         }
 
-        passGrid.addEventListener('click', function (e) {
-            var btn = e.target.closest('button');
-            if (!btn || isUnlocked) {
+        passGrid.addEventListener("click", function (e) {
+          var btn = e.target.closest("button");
+          if (!btn || isUnlocked) {
+            return;
+          }
 
-                return;
+          var key = btn.getAttribute("data-key");
+          var action = btn.getAttribute("data-action");
+
+          if (key) {
+            if (inputBuffer.length < PASSWORD.length) {
+              inputBuffer += key;
             }
+            updatePassOutput();
+            passStatus.textContent = "Chọn Enter để xác nhận";
 
-            var key = btn.getAttribute('data-key');
-            var action = btn.getAttribute('data-action');
+            return;
+          }
 
-            if (key) {
-                if (inputBuffer.length < PASSWORD.length) {
-                    inputBuffer += key;
-                }
-                updatePassOutput();
-                passStatus.textContent = 'Chọn Enter để xác nhận';
+          if (action === "delete") {
+            inputBuffer = inputBuffer.slice(0, -1);
+            updatePassOutput();
+            passStatus.textContent = "Chọn Enter để xác nhận";
 
-                return;
+            return;
+          }
+
+          if (action === "enter") {
+            if (inputBuffer === PASSWORD) {
+              unlockSite();
+            } else {
+              markWrongPassword();
             }
-
-            if (action === 'delete') {
-                inputBuffer = inputBuffer.slice(0, -1);
-                updatePassOutput();
-                passStatus.textContent = 'Chọn Enter để xác nhận';
-
-                return;
-            }
-
-            if (action === 'enter') {
-                if (inputBuffer === PASSWORD) {
-                    unlockSite();
-                } else {
-                    markWrongPassword();
-                }
-            }
+          }
         });
 
         function toggleMusic() {
-            if (!isUnlocked || !hasRealMusic) {
-
-                return;
-            }
-            if (!voiceAudio.paused) {
-
-                return;
-            }
-            if (musicPlaying) {
-                stopBgMusic();
-            } else {
-                startBgMusic();
-            }
+          if (!isUnlocked || !hasRealMusic) {
+            return;
+          }
+          if (!voiceAudio.paused) {
+            return;
+          }
+          if (musicPlaying) {
+            stopBgMusic();
+          } else {
+            startBgMusic();
+          }
         }
 
-        musicBtn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            toggleMusic();
+        musicBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          toggleMusic();
         });
 
         function typewrite(text, el, speed, append, done, onStep) {
-            if (!append) {
-                el.textContent = '';
+          if (!append) {
+            el.textContent = "";
+          }
+          var cursor = document.createElement("span");
+          cursor.className = "tw-cursor";
+          el.appendChild(cursor);
+          var i = 0;
+          var it = addInterval(function () {
+            if (i < text.length) {
+              el.insertBefore(document.createTextNode(text[i]), cursor);
+              i += 1;
+              if (onStep) {
+                onStep(i);
+              }
+            } else {
+              clearInterval(it);
+              intervals = intervals.filter(function (item) {
+                return item !== it;
+              });
+              cursor.remove();
+              if (done) {
+                done();
+              }
             }
-            var cursor = document.createElement('span');
-            cursor.className = 'tw-cursor';
-            el.appendChild(cursor);
-            var i = 0;
-            var it = addInterval(function () {
-                if (i < text.length) {
-                    el.insertBefore(document.createTextNode(text[i]), cursor);
-                    i += 1;
-                    if (onStep) {
-                        onStep(i);
-                    }
-                } else {
-                    clearInterval(it);
-                    intervals = intervals.filter(function (item) { return item !== it; });
-                    cursor.remove();
-                    if (done) {
-                        done();
-                    }
-                }
-            }, speed);
+          }, speed);
         }
 
         function runDotsAnimation(done) {
-            var frames = ['.', '..', '...'];
-            var ticks = 0;
-            var it = addInterval(function () {
-                titleDots.textContent = frames[ticks % frames.length];
-                ticks += 1;
-                if (ticks >= 9) {
-                    clearInterval(it);
-                    intervals = intervals.filter(function (item) { return item !== it; });
-                    titleDots.textContent = '';
-                    if (done) {
-                        done();
-                    }
-                }
-            }, 260);
+          var frames = [".", "..", "..."];
+          var ticks = 0;
+          var it = addInterval(function () {
+            titleDots.textContent = frames[ticks % frames.length];
+            ticks += 1;
+            if (ticks >= 9) {
+              clearInterval(it);
+              intervals = intervals.filter(function (item) {
+                return item !== it;
+              });
+              titleDots.textContent = "";
+              if (done) {
+                done();
+              }
+            }
+          }, 260);
         }
 
         function typeLetterContent() {
-            msgEl.classList.add('show');
-            msgEl.textContent = LETTER;
-            senderEl.textContent = SENDER;
-            senderArea.classList.add('show');
-            voiceTip.classList.add('show');
-            setTimeout(spawnPetals, 500);
+          msgEl.classList.add("show");
+          msgEl.textContent = LETTER;
+          senderEl.textContent = SENDER;
+          senderArea.classList.add("show");
+          voiceTip.classList.add("show");
+          setTimeout(spawnPetals, 500);
         }
 
         function beginInside() {
-            if (!isOpen) {
-
-                return;
-            }
-            if (insideReady) {
-
-                return;
-            }
-            typewrite(TITLE_BASE, twTitle, 65, false, function () {
-                runDotsAnimation(function () {
-                    titleDots.textContent = '...';
-                    divider.classList.add('show');
-                    addTimer(function () {
-                        typeLetterContent();
-                        insideReady = true;
-                    }, 180);
-                });
+          if (!isOpen) {
+            return;
+          }
+          if (insideReady) {
+            return;
+          }
+          typewrite(TITLE_BASE, twTitle, 65, false, function () {
+            runDotsAnimation(function () {
+              titleDots.textContent = "...";
+              divider.classList.add("show");
+              addTimer(function () {
+                typeLetterContent();
+                insideReady = true;
+              }, 180);
             });
+          });
         }
 
         function closeCardState() {
-            voiceBackdrop.classList.remove('show');
-            stopVoice();
-            if (isUnlocked) {
-                startBgMusic();
-            }
+          voiceBackdrop.classList.remove("show");
+          stopVoice();
+          if (isUnlocked) {
+            startBgMusic();
+          }
         }
 
-        card.addEventListener('click', function () {
-            if (!isUnlocked) {
-
-                return;
+        card.addEventListener("click", function () {
+          if (!isUnlocked) {
+            return;
+          }
+          isOpen = !isOpen;
+          if (isOpen) {
+            card.classList.add("is-open");
+            if (insideReady) {
+              return;
             }
-            isOpen = !isOpen;
-            if (isOpen) {
-                card.classList.add('is-open');
-                if (insideReady) {
-
-                    return;
-                }
-                addTimer(beginInside, 920);
-            } else {
-                card.classList.remove('is-open');
-                closeCardState();
-            }
+            addTimer(beginInside, 920);
+          } else {
+            card.classList.remove("is-open");
+            closeCardState();
+          }
         });
 
-        secretFlowerBtn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            if (!isUnlocked || !isOpen) {
-
-                return;
-            }
-            voiceErr.textContent = '';
-            syncVoiceSeekMax();
-            updateVoiceTimeUi();
-            voiceBackdrop.classList.add('show');
+        secretFlowerBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (!isUnlocked || !isOpen) {
+            return;
+          }
+          voiceErr.textContent = "";
+          syncVoiceSeekMax();
+          updateVoiceTimeUi();
+          voiceBackdrop.classList.add("show");
         });
 
-        voiceClose.addEventListener('click', function () {
-            voiceBackdrop.classList.remove('show');
+        voiceClose.addEventListener("click", function () {
+          voiceBackdrop.classList.remove("show");
+          stopVoice();
+          if (isUnlocked) {
+            startBgMusic();
+          }
+        });
+
+        voiceBackdrop.addEventListener("click", function (e) {
+          if (e.target === voiceBackdrop) {
+            voiceBackdrop.classList.remove("show");
             stopVoice();
             if (isUnlocked) {
-                startBgMusic();
+              startBgMusic();
             }
+          }
         });
 
-        voiceBackdrop.addEventListener('click', function (e) {
-            if (e.target === voiceBackdrop) {
-                voiceBackdrop.classList.remove('show');
-                stopVoice();
-                if (isUnlocked) {
-                    startBgMusic();
-                }
-            }
+        voicePlay.addEventListener("click", function () {
+          if (!isOpen) {
+            return;
+          }
+          if (!hasRealVoice) {
+            voiceErr.textContent = "Chưa có file ghi âm.";
+
+            return;
+          }
+          voiceErr.textContent = "";
+          if (!voiceAudio.paused) {
+            voiceAudio.pause();
+
+            return;
+          }
+          stopBgMusic();
+          voiceAudio.play().catch(function () {
+            voiceErr.textContent = "Không phát được âm thanh.";
+          });
         });
 
-        voicePlay.addEventListener('click', function () {
-            if (!isOpen) {
-
-                return;
-            }
-            if (!hasRealVoice) {
-                voiceErr.textContent = 'Chưa có file ghi âm.';
-
-                return;
-            }
-            voiceErr.textContent = '';
-            if (!voiceAudio.paused) {
-                voiceAudio.pause();
-
-                return;
-            }
-            stopBgMusic();
-            voiceAudio.play().catch(function () {
-                voiceErr.textContent = 'Không phát được âm thanh.';
-            });
+        voiceAudio.addEventListener("ended", function () {
+          stopVoice();
+          if (isUnlocked) {
+            startBgMusic();
+          }
         });
 
-        voiceAudio.addEventListener('ended', function () {
-            stopVoice();
-            if (isUnlocked) {
-                startBgMusic();
-            }
-        });
-
-        var COLORS = ['#FFB6C1', '#FF85A1', '#FFC0CB', '#F4A0B5', '#E8D5F5', '#fcc5d4'];
+        var COLORS = [
+          "#FFB6C1",
+          "#FF85A1",
+          "#FFC0CB",
+          "#F4A0B5",
+          "#E8D5F5",
+          "#fcc5d4",
+        ];
 
         function spawnPetals() {
-            if (petalsReady || !isOpen) {
-
-                return;
-            }
-            petalsReady = true;
-            for (var i = 0; i < 22; i++) {
-                var p = document.createElement('div');
-                p.className = 'petal';
-                var dot = document.createElement('span');
-                dot.className = 'petal-dot';
-                var size = 6 + Math.random() * 9;
-                dot.style.width = size + 'px';
-                dot.style.height = (size * 1.35) + 'px';
-                dot.style.setProperty('--pc', COLORS[Math.floor(Math.random() * COLORS.length)]);
-                p.appendChild(dot);
-                p.style.left = (4 + Math.random() * 92) + '%';
-                var dur = 6 + Math.random() * 7;
-                var delay = Math.random() * 5;
-                var sway = (Math.random() > 0.5 ? 1 : -1) * (8 + Math.random() * 16);
-                p.style.setProperty('--sx', sway + 'px');
-                p.style.setProperty('--po', (0.45 + Math.random() * 0.3).toFixed(2));
-                p.style.animation = 'fall ' + dur + 's ' + delay + 's ease-in-out infinite';
-                petalsLayer.appendChild(p);
-            }
+          if (petalsReady || !isOpen) {
+            return;
+          }
+          petalsReady = true;
+          for (var i = 0; i < 22; i++) {
+            var p = document.createElement("div");
+            p.className = "petal";
+            var dot = document.createElement("span");
+            dot.className = "petal-dot";
+            var size = 6 + Math.random() * 9;
+            dot.style.width = size + "px";
+            dot.style.height = size * 1.35 + "px";
+            dot.style.setProperty(
+              "--pc",
+              COLORS[Math.floor(Math.random() * COLORS.length)],
+            );
+            p.appendChild(dot);
+            p.style.left = 4 + Math.random() * 92 + "%";
+            var dur = 6 + Math.random() * 7;
+            var delay = Math.random() * 5;
+            var sway =
+              (Math.random() > 0.5 ? 1 : -1) * (8 + Math.random() * 16);
+            p.style.setProperty("--sx", sway + "px");
+            p.style.setProperty(
+              "--po",
+              (0.45 + Math.random() * 0.3).toFixed(2),
+            );
+            p.style.animation =
+              "fall " + dur + "s " + delay + "s ease-in-out infinite";
+            petalsLayer.appendChild(p);
+          }
         }
 
         updatePassOutput();
 
         (function shuffleCoverLines() {
-            var tap = document.getElementById('tapLine');
-            var thanks = document.getElementById('thanksLine');
-            if (!tap || !thanks) {
-
-                return;
-            }
-            if (Math.random() < 0.5) {
-                tap.style.order = '2';
-                thanks.style.order = '1';
-            }
+          var tap = document.getElementById("tapLine");
+          var thanks = document.getElementById("thanksLine");
+          if (!tap || !thanks) {
+            return;
+          }
+          if (Math.random() < 0.5) {
+            tap.style.order = "2";
+            thanks.style.order = "1";
+          }
         })();
-    })();
+      })();
     </script>
-
-</body>
+  </body>
 </html>
