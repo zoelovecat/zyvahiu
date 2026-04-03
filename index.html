@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chúc mừng tốt nghiệp</title>
+    <title>Happy Last Anniversary</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Dancing+Script:wght@400..700&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
@@ -57,6 +57,164 @@
 
         .music-btn.muted {
             opacity: 0.5;
+        }
+
+        .music-btn.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .secret-flowers {
+            position: fixed;
+            top: 14px;
+            left: 14px;
+            z-index: 99;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .flower-icon-btn {
+            border: none;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+            width: 24px;
+            height: 24px;
+            line-height: 1;
+            font-size: 24px;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .flower-icon-btn:hover {
+            transform: scale(1.08);
+        }
+
+        .flower-icon-btn:not(.flower-pink-btn) {
+            cursor: default;
+        }
+
+        .flower-red { color: #E85D5D; }
+        .flower-yellow { color: #E8B93E; }
+        .flower-pink { color: #FF85A1; }
+
+        body.locked .card-scene,
+        body.locked .music-btn,
+        body.locked .secret-flowers {
+            pointer-events: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        body.locked .card-scene {
+            filter: blur(3px);
+            opacity: 0.7;
+        }
+
+        body.locked .music-btn,
+        body.locked .secret-flowers {
+            opacity: 0.2;
+        }
+
+        .password-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 300;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: linear-gradient(155deg, rgba(255, 248, 240, 0.95), rgba(255, 214, 224, 0.9), rgba(232, 213, 245, 0.9));
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+
+        .password-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .pass-card {
+            width: min(92vw, 370px);
+            border-radius: 14px;
+            border: 1.5px solid #FFB6C1;
+            background: rgba(255, 248, 240, 0.9);
+            box-shadow: 0 0 0 4px #FFF8F0, 0 0 0 5.5px rgba(255, 182, 193, 0.45), 0 12px 26px rgba(255, 133, 161, 0.12);
+            padding: 18px 16px 16px;
+            text-align: center;
+        }
+
+        .pass-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            color: #bf6078;
+            letter-spacing: 0.3px;
+        }
+
+        .pass-hint {
+            margin-top: 4px;
+            font-family: 'Dancing Script', cursive;
+            color: rgba(191, 96, 120, 0.7);
+            font-size: 18px;
+        }
+
+        .pass-output {
+            margin-top: 12px;
+            min-height: 28px;
+            font-size: 21px;
+            letter-spacing: 5px;
+            color: #c26a83;
+        }
+
+        .pass-status {
+            margin-top: 5px;
+            min-height: 20px;
+            color: #ca7c92;
+            font-size: 14px;
+        }
+
+        .pass-grid {
+            margin-top: 12px;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .key-btn {
+            border: 1px solid #f6b8c7;
+            border-radius: 10px;
+            background: #fff6f2;
+            color: #bb6078;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 19px;
+            height: 45px;
+            cursor: pointer;
+            transition: transform 0.18s ease, background 0.18s ease;
+        }
+
+        .key-btn:hover {
+            transform: translateY(-1px);
+            background: #ffe8ef;
+        }
+
+        .key-btn.action {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .shake {
+            animation: pass-shake 0.33s ease-in-out;
+        }
+
+        @keyframes pass-shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
         }
 
         /* ── Card Scene ── */
@@ -146,6 +304,14 @@
             50% { transform: translateY(-7px); }
         }
 
+        .cover-lines {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
         .tap-text {
             font-family: 'Dancing Script', cursive;
             font-size: 16px;
@@ -196,6 +362,11 @@
             text-align: center;
             margin-bottom: 6px;
             min-height: 2.2em;
+            position: sticky;
+            top: 0;
+            z-index: 6;
+            padding: 8px 0 4px;
+            background: linear-gradient(180deg, #fffaf6 75%, rgba(255, 250, 246, 0));
         }
 
         .typewriter-title {
@@ -229,9 +400,24 @@
             margin: 14px 0 22px;
             opacity: 0;
             transition: opacity 0.8s ease 0.15s;
+            position: sticky;
+            top: 52px;
+            z-index: 5;
+            padding: 2px 0 10px;
+            background: linear-gradient(180deg, #fffaf6 70%, rgba(255, 250, 246, 0));
         }
 
         .divider.show { opacity: 1; }
+
+        .title-dots {
+            display: inline-block;
+            min-width: 24px;
+            margin-left: 2px;
+            color: #c46a7e;
+            font-size: clamp(22px, 5.4vw, 30px);
+            letter-spacing: 2px;
+            vertical-align: baseline;
+        }
 
         .divider-line {
             display: inline-block;
@@ -277,6 +463,24 @@
             letter-spacing: 0.5px;
         }
 
+        .voice-tip {
+            margin-top: 14px;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(24px, 6vw, 33px);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #c2748b;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .voice-tip.show {
+            opacity: 0.95;
+            transform: translateY(0);
+        }
+
         /* ── Reveal on Scroll ── */
         .reveal {
             opacity: 0;
@@ -311,6 +515,115 @@
             opacity: 0.6;
         }
 
+        .voice-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(102, 70, 86, 0.24);
+            z-index: 210;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .voice-modal-backdrop.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .voice-modal {
+            width: min(90vw, 320px);
+            border-radius: 14px;
+            border: 1.5px solid #f0b4c5;
+            background: #fffaf6;
+            box-shadow: 0 14px 40px rgba(110, 73, 90, 0.16);
+            padding: 16px;
+        }
+
+        .voice-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .voice-head strong {
+            color: #be647d;
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .voice-close {
+            border: none;
+            background: transparent;
+            color: #c5788e;
+            cursor: pointer;
+            font-size: 21px;
+            line-height: 1;
+        }
+
+        .voice-player {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .voice-play-btn {
+            flex-shrink: 0;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid #f2b8c7;
+            background: #ffeef3;
+            color: #b95c76;
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .voice-play-btn:hover {
+            transform: scale(1.05);
+            background: #ffe1ea;
+        }
+
+        .voice-seek-wrap {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .voice-seek {
+            width: 100%;
+            height: 6px;
+            margin: 0;
+            accent-color: #e88aa3;
+            cursor: pointer;
+        }
+
+        .voice-times {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 13px;
+            color: #a86b7d;
+        }
+
+        .voice-err {
+            margin-top: 8px;
+            font-size: 13px;
+            color: #c5788e;
+            text-align: center;
+            min-height: 1.2em;
+        }
+
         @keyframes fall {
             0% {
                 transform: translateY(0) translateX(0) rotate(0deg) scale(1);
@@ -337,10 +650,59 @@
         }
     </style>
 </head>
-<body>
+<body class="locked">
 
-    <button class="music-btn muted" id="musicBtn" aria-label="Bật/tắt nhạc">♪</button>
+    <button class="music-btn muted hidden" id="musicBtn" aria-label="Bật/tắt nhạc">♪</button>
+    <div class="secret-flowers" aria-label="Các bông hoa bí mật">
+        <button class="flower-icon-btn flower-red" type="button" aria-label="Hoa đỏ">✿</button>
+        <button class="flower-icon-btn flower-yellow" type="button" aria-label="Hoa vàng">✿</button>
+        <button class="flower-icon-btn flower-pink flower-pink-btn" id="secretFlowerBtn" type="button" aria-label="Hoa hồng bí mật">✿</button>
+    </div>
     <audio id="bgMusic" loop preload="none"></audio>
+    <audio id="voiceAudio" preload="metadata"></audio>
+
+    <div class="password-overlay" id="passwordOverlay">
+        <div class="pass-card" id="passCard">
+            <p class="pass-title">Mật khẩu</p>
+            <p class="pass-hint">hint: h***y</p>
+            <p class="pass-output" id="passOutput">_ _ _ _ _</p>
+            <p class="pass-status" id="passStatus">Chọn các nút để nhập</p>
+            <div class="pass-grid" id="passGrid">
+                <button class="key-btn" data-key="y">y</button>
+                <button class="key-btn" data-key="i">i</button>
+                <button class="key-btn" data-key="u">u</button>
+                <button class="key-btn" data-key="n">n</button>
+                <button class="key-btn" data-key="e">e</button>
+                <button class="key-btn" data-key="h">h</button>
+                <button class="key-btn" data-key="z">z</button>
+                <button class="key-btn" data-key="a">a</button>
+                <button class="key-btn" data-key="r">r</button>
+                <button class="key-btn" data-key="t">t</button>
+                <button class="key-btn action" data-action="delete">⌫</button>
+                <button class="key-btn action" data-action="enter">Enter</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="voice-modal-backdrop" id="voiceBackdrop">
+        <div class="voice-modal">
+            <div class="voice-head">
+                <strong>Mắc kể chiện</strong>
+                <button class="voice-close" id="voiceClose" aria-label="Đóng">&times;</button>
+            </div>
+            <div class="voice-player">
+                <button type="button" class="voice-play-btn" id="voicePlay" aria-label="Phát">▶</button>
+                <div class="voice-seek-wrap">
+                    <input type="range" class="voice-seek" id="voiceSeek" min="0" max="100" value="0" step="0.01" aria-label="Tua thời gian"/>
+                    <div class="voice-times">
+                        <span id="voiceTimeCur">0:00</span>
+                        <span id="voiceTimeEnd">0:00</span>
+                    </div>
+                </div>
+            </div>
+            <p class="voice-err" id="voiceErr" aria-live="polite"></p>
+        </div>
+    </div>
 
     <div class="card-scene">
         <div class="card" id="card">
@@ -373,8 +735,10 @@
                     <path d="M49,93 Q59,85 61,90 Q55,91 49,93" fill="#8dbb8b" opacity="0.65"/>
                 </svg>
 
-                <p class="tap-text">Chạm để mở...</p>
-                <span class="cover-footer">Cảm ơn vì tất cả 🌸</span>
+                <div class="cover-lines" id="coverLines">
+                    <p class="tap-text" id="tapLine">chạm vào anh đi</p>
+                    <span class="cover-footer" id="thanksLine">cảm ơn Híu 🌸</span>
+                </div>
             </div>
 
             <!-- ═══ BACK (INSIDE) ═══ -->
@@ -382,6 +746,7 @@
                 <div class="inside-scroll" id="insideScroll">
                     <div class="title-area">
                         <span class="typewriter-title" id="twTitle"></span>
+                        <span class="title-dots" id="titleDots"></span>
                     </div>
                     <div class="divider" id="divider">
                         <span class="divider-line"></span>
@@ -396,6 +761,7 @@
                             <span class="sender-dash"></span>
                         </div>
                     </div>
+                    <p class="voice-tip" id="voiceTip">Happy our last Anniversary</p>
                 </div>
                 <div class="petals-layer" id="petalsLayer"></div>
             </div>
@@ -406,48 +772,309 @@
     <script>
     (function () {
         // ✏️ CHỈNH NỘI DUNG Ở ĐÂY ─────────────────────────────────────
-        var TITLE = 'Chúc mừng tốt nghiệp';
-        // Mỗi lần mở thiệp sẽ chọn ngẫu nhiên một đoạn trong mảng này.
-        var MESSAGES = [
-            'Hôm nay là cột mốc em xứng đáng được vỗ tay thật to.\n\nCảm ơn vì đã kiên trì qua những đêm ôn bài, những lần nghi ngờ bản thân rồi vẫn đứng dậy. Chúc em bước sang chương mới với lòng tự tin và nụ cười sáng.',
-            'Tốt nghiệp không chỉ là tấm bằng — là cả một hành trình em đã không bỏ cuộc.\n\nChúc em luôn tìm thấy con đường vừa thử thách vừa vui, và nhớ rằng mọi cố gắng trước đây đều đang ủng hộ em phía sau.',
-            'Mình rất tự hào về em.\n\nChúc em gặp nhiều cơ hội hay, gặp người tốt, và giữ được chút “học hỏi mỗi ngày” như những năm vừa qua. Tốt nghiệp vui vẻ nhé!',
-            'Một cánh cửa khép lại, vô số cánh cửa mở ra.\n\nChúc em dũng cảm bước qua, đừng quên nghỉ ngơi khi mệt, và tin rằng em đủ khả năng cho những điều lớn lao phía trước.',
-            'Chúc mừng em đã hoàn thành một phần quan trọng của thanh xuân.\n\nHy vọng em luôn nhớ: thành công không vội, mà em đã chứng minh mình biết đi đường dài. Cố lên, tương lai đang chờ.'
-        ];
-        var SENDER = 'zy';
-        var MUSIC_URL = 'YOUR_MUSIC_URL'; // Thay bằng link file .mp3
+        var PASSWORD = 'hiuzy';
+        var BG_MUSIC_URL = './cover.mp3';
+        var VOICE_URL = './ghiam.m4a';
+        var TITLE_BASE = 'Happy our';
+        var SENDER = 'Zy';
+        var LETTER = `Hai hai hai haiii
+
+Lại là Zy đâyyyyy
+
+Nhanh nhị, nhoắng cái đã iu nhau được hơn 1 năm, cụ thể là 1 năm, và gần 1 tháng...
+Zy cảm ơn Híu đã chọn ở bên Zy, cùng trải qua những ngày chông gai cùng Zy, ăn mí Zy ngụ mới Zy đợi Zy ~~~
+Nhớ ngày nào đi đón còn phải để thành viên HĐQT ra xem mắt buổi first date trên Hà Nụi, trời thì mưa vòng vòng xong cuối cùng chọn ôm nhau xem phim, nhưng rồi vẫn phải về vì đi với trai lạ gia đình không yên tâm, mà nay đã hơn 1 năm ròi.
+1 năm iu nhau thì lấy mất của Híu 6 tháng yêu xa rùi, huhu tệ quá chứ
+
+Nhớ lại vừa vui vừa bùnn
+Vui vì mình đã có nhiều kỉ niệm bên nhau, dù không phải những mục tiêu của 2 đứa đặt ra.
+Buồn vì bây giờ, chắc mình không còn cơ hội iu Híu nữa rùii
+
+Nhìn lại thì, tuổi anh lớn thế thui, chứ tính cách, xong cách iu giống trẻ con quó. Cứ nhây nhây hay trêu ngiu, xong còn vô tri không để ý đến ngiu. Ngiu bé nhỏ mà cứ toàn làm ngiu bùn, ngiu khóc. Hứa xong không làm, hay hơn thua với ngiu, đủ thứ tệ hội tụ... Sumima sorryyyy. A xin lũi Híu nhìu lắm ạaa. Muốn iu, muốn bảo vệ ngiu, muốn bù đắp cho những gì ngiu đã phải trải qua, nhưng bản thân lại toàn làm ngược lại, huhu...
+
+Nhưng mà, Híu nhớ iu bản thân mình đấy nhớ. Lần này Zy sẽ đi ạ, Zy không muốn bản thân là nguồn cơn của mọi tiêu cực của Híu nữaa...
+Nói ra câu này, cả những ngày vừa rồi, Zy buồn lắm. Zy không muốn, và chưa từng nghĩ sẽ làm như này bao giờ... Nói là dứt khoát thế thôi, chứ Zy vẫn ngóng Híu nhắn, hay là ra tín hiệu cho Zy lắm. Lúc nào cũng check chatgpt, check tìm kiếm youtube, check gmail, check note gmail, zalo. Zy đọc hết á. Nhưng Zy đã chọn không trả lời. Không muốn kéo Híu vào vòng lặp đau khổ này nữa huhuu... Trong lúc viết cái này Híu còn đòi Zy khen cơ này (xink lắm, xink nhất)
+
+Híu giữ gìn sức khoẻ thật tốt, iu bản thân, cố gắng trên con đường này nhó. Chúc Híu đỗ cả 2 trường thạc ạ. Đôi khi Híu thấy tự ti về bản thân, lạc lõng không biết làm gì... Không phải Hiếu kém đâu, thật đó, vì anh cũng từng như Híu, và lúc đó anh kém hơn Híu nhiềuu. Híu đang trên con đường khó đi nhất của quãng đường đời á. Vượt qua cái này, thì những cái khó khác là muỗi thôi heheee. Híu giỏi lắmm
+
+Chúng mình cùng cố gắng rèn luyện bản thân, để nếu có duyên, đúng thời điểm, mình sẽ lại gặp được nhao, như là Híu đã nói trong nháp nhó..
+
+Anh từng iu Híu nhìu lắm. Chúng mình tạm thời như này nhé hẹ hẹ, đừng nhắn gì với Zy nữa nhaa. Zy hem mún cắt hết liên lạc với Híu đâu ạ huhu. Zy sẽ luôn âm thầm dõi theo Híu ạ
+
+Thư dài quó. Zy dừng ở đây nhó... Bai bai nốt chu sa, bai bai bạch nguyệt quang cụa Zy.
+
+Zỡn thui, Híu ấn vào bông hoa màu hồng trên cùng đii`;
         // ────────────────────────────────────────────────────────────────
 
-        var card         = document.getElementById('card');
-        var twTitle      = document.getElementById('twTitle');
-        var divider      = document.getElementById('divider');
-        var msgEl        = document.getElementById('msgEl');
-        var senderEl     = document.getElementById('senderEl');
-        var senderArea   = document.getElementById('senderArea');
-        var petalsLayer  = document.getElementById('petalsLayer');
+        var card = document.getElementById('card');
+        var twTitle = document.getElementById('twTitle');
+        var titleDots = document.getElementById('titleDots');
+        var divider = document.getElementById('divider');
+        var msgEl = document.getElementById('msgEl');
+        var senderEl = document.getElementById('senderEl');
+        var senderArea = document.getElementById('senderArea');
+        var voiceTip = document.getElementById('voiceTip');
+        var petalsLayer = document.getElementById('petalsLayer');
         var insideScroll = document.getElementById('insideScroll');
-        var musicBtn     = document.getElementById('musicBtn');
-        var bgMusic      = document.getElementById('bgMusic');
+        var musicBtn = document.getElementById('musicBtn');
+        var bgMusic = document.getElementById('bgMusic');
+        var voiceAudio = document.getElementById('voiceAudio');
+        var passwordOverlay = document.getElementById('passwordOverlay');
+        var passCard = document.getElementById('passCard');
+        var passOutput = document.getElementById('passOutput');
+        var passStatus = document.getElementById('passStatus');
+        var passGrid = document.getElementById('passGrid');
+        var secretFlowerBtn = document.getElementById('secretFlowerBtn');
+        var voiceBackdrop = document.getElementById('voiceBackdrop');
+        var voiceClose = document.getElementById('voiceClose');
+        var voicePlay = document.getElementById('voicePlay');
+        var voiceSeek = document.getElementById('voiceSeek');
+        var voiceTimeCur = document.getElementById('voiceTimeCur');
+        var voiceTimeEnd = document.getElementById('voiceTimeEnd');
+        var voiceErr = document.getElementById('voiceErr');
 
-        var isOpen        = false;
-        var twTimer       = null;
-        var petalsReady   = false;
-        var musicPlaying  = false;
-        var hasRealMusic  = MUSIC_URL && MUSIC_URL !== 'YOUR_MUSIC_URL';
+        var timers = [];
+        var intervals = [];
+        var isUnlocked = false;
+        var isOpen = false;
+        var petalsReady = false;
+        var musicPlaying = false;
+        var insideReady = false;
+        var inputBuffer = '';
+        var pendingBgMusic = null;
+        var voiceSeeking = false;
 
-        if (hasRealMusic) bgMusic.src = MUSIC_URL;
+        var hasRealMusic = BG_MUSIC_URL && BG_MUSIC_URL !== 'YOUR_BG_MUSIC_URL';
+        var hasRealVoice = VOICE_URL && VOICE_URL !== 'YOUR_VOICE_RECORDING_URL';
 
-        // ── Music ──
-        function toggleMusic() {
-            if (musicPlaying) {
-                bgMusic.pause();
-                musicBtn.classList.add('muted');
-            } else {
-                bgMusic.play().catch(function () {});
-                musicBtn.classList.remove('muted');
+        if (hasRealMusic) {
+            bgMusic.src = BG_MUSIC_URL;
+        }
+        if (hasRealVoice) {
+            voiceAudio.src = VOICE_URL;
+        }
+
+        function addTimer(fn, ms) {
+            var t = setTimeout(fn, ms);
+            timers.push(t);
+        }
+
+        function addInterval(fn, ms) {
+            var it = setInterval(fn, ms);
+            intervals.push(it);
+            return it;
+        }
+
+        function clearAllAsync() {
+            timers.forEach(function (t) { clearTimeout(t); });
+            intervals.forEach(function (it) { clearInterval(it); });
+            timers = [];
+            intervals = [];
+        }
+
+        function startBgMusic() {
+            if (!hasRealMusic) {
+
+                return;
             }
-            musicPlaying = !musicPlaying;
+            if (!voiceAudio.paused) {
+
+                return;
+            }
+            if (pendingBgMusic) {
+                clearTimeout(pendingBgMusic);
+                pendingBgMusic = null;
+            }
+            bgMusic.play().then(function () {
+                musicPlaying = true;
+                musicBtn.classList.remove('muted');
+            }).catch(function () {
+                musicPlaying = false;
+                musicBtn.classList.add('muted');
+            });
+        }
+
+        function stopBgMusic() {
+            bgMusic.pause();
+            musicPlaying = false;
+            musicBtn.classList.add('muted');
+        }
+
+        function formatVoiceTime(sec) {
+            if (!isFinite(sec) || sec < 0) {
+
+                return '0:00';
+            }
+            var m = Math.floor(sec / 60);
+            var s = Math.floor(sec % 60);
+
+            return m + ':' + (s < 10 ? '0' : '') + s;
+        }
+
+        function syncVoiceSeekMax() {
+            var d = voiceAudio.duration;
+            if (isFinite(d) && d > 0) {
+                voiceSeek.max = String(d);
+            }
+        }
+
+        function updateVoiceTimeUi() {
+            var cur = voiceAudio.currentTime || 0;
+            var dur = voiceAudio.duration;
+            if (!voiceSeeking && isFinite(dur) && dur > 0) {
+                voiceSeek.value = String(cur);
+            }
+            voiceTimeCur.textContent = formatVoiceTime(cur);
+            voiceTimeEnd.textContent = formatVoiceTime(isFinite(dur) ? dur : 0);
+        }
+
+        function setVoicePlayIcon(playing) {
+            if (playing) {
+                voicePlay.textContent = '❚❚';
+                voicePlay.setAttribute('aria-label', 'Tạm dừng');
+            } else {
+                voicePlay.textContent = '▶';
+                voicePlay.setAttribute('aria-label', 'Phát');
+            }
+        }
+
+        function stopVoice() {
+            voiceAudio.pause();
+            voiceAudio.currentTime = 0;
+            voiceSeek.value = '0';
+            voiceErr.textContent = '';
+            updateVoiceTimeUi();
+        }
+
+        voiceAudio.addEventListener('play', function () {
+            setVoicePlayIcon(true);
+        });
+
+        voiceAudio.addEventListener('pause', function () {
+            setVoicePlayIcon(false);
+        });
+
+        voiceAudio.addEventListener('loadedmetadata', function () {
+            syncVoiceSeekMax();
+            updateVoiceTimeUi();
+        });
+
+        voiceAudio.addEventListener('durationchange', function () {
+            syncVoiceSeekMax();
+            updateVoiceTimeUi();
+        });
+
+        voiceAudio.addEventListener('timeupdate', function () {
+            if (!voiceSeeking) {
+                updateVoiceTimeUi();
+            }
+        });
+
+        voiceSeek.addEventListener('pointerdown', function () {
+            voiceSeeking = true;
+        });
+
+        voiceSeek.addEventListener('pointerup', function () {
+            voiceSeeking = false;
+            updateVoiceTimeUi();
+        });
+
+        voiceSeek.addEventListener('pointercancel', function () {
+            voiceSeeking = false;
+        });
+
+        voiceSeek.addEventListener('input', function () {
+            var t = parseFloat(voiceSeek.value);
+            if (isFinite(t)) {
+                voiceAudio.currentTime = t;
+            }
+            voiceTimeCur.textContent = formatVoiceTime(voiceAudio.currentTime || 0);
+        });
+
+        function updatePassOutput() {
+            var circles = '';
+            var i;
+            for (i = 0; i < inputBuffer.length; i++) {
+                circles += '● ';
+            }
+            for (i = inputBuffer.length; i < PASSWORD.length; i++) {
+                circles += '_ ';
+            }
+            passOutput.textContent = circles.trim();
+        }
+
+        function markWrongPassword() {
+            passStatus.textContent = 'Sai mật khẩu, thử lại nhé';
+            passCard.classList.remove('shake');
+            void passCard.offsetWidth;
+            passCard.classList.add('shake');
+            inputBuffer = '';
+            updatePassOutput();
+        }
+
+        function unlockSite() {
+            isUnlocked = true;
+            document.body.classList.remove('locked');
+            passwordOverlay.classList.add('hidden');
+            musicBtn.classList.remove('hidden');
+            passStatus.textContent = 'Đúng rồi';
+            pendingBgMusic = setTimeout(function () {
+                pendingBgMusic = null;
+                startBgMusic();
+            }, 4000);
+        }
+
+        passGrid.addEventListener('click', function (e) {
+            var btn = e.target.closest('button');
+            if (!btn || isUnlocked) {
+
+                return;
+            }
+
+            var key = btn.getAttribute('data-key');
+            var action = btn.getAttribute('data-action');
+
+            if (key) {
+                if (inputBuffer.length < PASSWORD.length) {
+                    inputBuffer += key;
+                }
+                updatePassOutput();
+                passStatus.textContent = 'Chọn Enter để xác nhận';
+
+                return;
+            }
+
+            if (action === 'delete') {
+                inputBuffer = inputBuffer.slice(0, -1);
+                updatePassOutput();
+                passStatus.textContent = 'Chọn Enter để xác nhận';
+
+                return;
+            }
+
+            if (action === 'enter') {
+                if (inputBuffer === PASSWORD) {
+                    unlockSite();
+                } else {
+                    markWrongPassword();
+                }
+            }
+        });
+
+        function toggleMusic() {
+            if (!isUnlocked || !hasRealMusic) {
+
+                return;
+            }
+            if (!voiceAudio.paused) {
+
+                return;
+            }
+            if (musicPlaying) {
+                stopBgMusic();
+            } else {
+                startBgMusic();
+            }
         }
 
         musicBtn.addEventListener('click', function (e) {
@@ -455,97 +1082,165 @@
             toggleMusic();
         });
 
-        // ── Card Flip ──
-        card.addEventListener('click', function () {
-            isOpen = !isOpen;
-            if (isOpen) {
-                card.classList.add('is-open');
-                if (!musicPlaying && hasRealMusic) {
-                    bgMusic.play().catch(function () {});
-                    musicPlaying = true;
-                    musicBtn.classList.remove('muted');
-                }
-                setTimeout(beginInside, 920);
-            } else {
-                card.classList.remove('is-open');
-                cleanupInside();
+        function typewrite(text, el, speed, append, done, onStep) {
+            if (!append) {
+                el.textContent = '';
             }
-        });
-
-        // ── Typewriter ──
-        function typewrite(text, el, speed, done) {
-            el.textContent = '';
             var cursor = document.createElement('span');
             cursor.className = 'tw-cursor';
             el.appendChild(cursor);
-
             var i = 0;
-            twTimer = setInterval(function () {
+            var it = addInterval(function () {
                 if (i < text.length) {
                     el.insertBefore(document.createTextNode(text[i]), cursor);
-                    i++;
+                    i += 1;
+                    if (onStep) {
+                        onStep(i);
+                    }
                 } else {
-                    clearInterval(twTimer);
-                    twTimer = null;
-                    setTimeout(function () {
-                        cursor.style.transition = 'opacity 0.6s';
-                        cursor.style.opacity = '0';
-                    }, 600);
-                    if (done) done();
+                    clearInterval(it);
+                    intervals = intervals.filter(function (item) { return item !== it; });
+                    cursor.remove();
+                    if (done) {
+                        done();
+                    }
                 }
             }, speed);
         }
 
-        // ── Show Inside Content ──
+        function runDotsAnimation(done) {
+            var frames = ['.', '..', '...'];
+            var ticks = 0;
+            var it = addInterval(function () {
+                titleDots.textContent = frames[ticks % frames.length];
+                ticks += 1;
+                if (ticks >= 9) {
+                    clearInterval(it);
+                    intervals = intervals.filter(function (item) { return item !== it; });
+                    titleDots.textContent = '';
+                    if (done) {
+                        done();
+                    }
+                }
+            }, 260);
+        }
+
+        function typeLetterContent() {
+            msgEl.classList.add('show');
+            msgEl.textContent = LETTER;
+            senderEl.textContent = SENDER;
+            senderArea.classList.add('show');
+            voiceTip.classList.add('show');
+            setTimeout(spawnPetals, 500);
+        }
+
         function beginInside() {
             if (!isOpen) {
 
                 return;
             }
-            typewrite(TITLE, twTitle, 65, function () {
-                divider.classList.add('show');
-                setTimeout(revealContent, 350);
+            if (insideReady) {
+
+                return;
+            }
+            typewrite(TITLE_BASE, twTitle, 65, false, function () {
+                runDotsAnimation(function () {
+                    titleDots.textContent = '...';
+                    divider.classList.add('show');
+                    addTimer(function () {
+                        typeLetterContent();
+                        insideReady = true;
+                    }, 180);
+                });
             });
         }
 
-        function revealContent() {
-            var pick = MESSAGES[Math.floor(Math.random() * MESSAGES.length)];
-
-            msgEl.textContent = pick;
-            senderEl.textContent = SENDER;
-            initObserver();
-            setTimeout(spawnPetals, 500);
-        }
-
-        function cleanupInside() {
-            if (twTimer) {
-                clearInterval(twTimer);
-                twTimer = null;
+        function closeCardState() {
+            voiceBackdrop.classList.remove('show');
+            stopVoice();
+            if (isUnlocked) {
+                startBgMusic();
             }
-            twTitle.textContent = '';
-            msgEl.textContent = '';
-            senderEl.textContent = '';
-            divider.classList.remove('show');
-            msgEl.classList.remove('show');
-            senderArea.classList.remove('show');
-            petalsLayer.innerHTML = '';
-            petalsReady = false;
-            insideScroll.scrollTop = 0;
         }
 
-        // ── Intersection Observer ──
-        function initObserver() {
-            var targets = insideScroll.querySelectorAll('.reveal');
-            var obs = new IntersectionObserver(function (entries) {
-                entries.forEach(function (en) {
-                    if (en.isIntersecting) en.target.classList.add('show');
-                });
-            }, { root: insideScroll, threshold: 0.12 });
+        card.addEventListener('click', function () {
+            if (!isUnlocked) {
 
-            targets.forEach(function (t) { obs.observe(t); });
-        }
+                return;
+            }
+            isOpen = !isOpen;
+            if (isOpen) {
+                card.classList.add('is-open');
+                if (insideReady) {
 
-        // ── Falling Petals ──
+                    return;
+                }
+                addTimer(beginInside, 920);
+            } else {
+                card.classList.remove('is-open');
+                closeCardState();
+            }
+        });
+
+        secretFlowerBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (!isUnlocked || !isOpen) {
+
+                return;
+            }
+            voiceErr.textContent = '';
+            syncVoiceSeekMax();
+            updateVoiceTimeUi();
+            voiceBackdrop.classList.add('show');
+        });
+
+        voiceClose.addEventListener('click', function () {
+            voiceBackdrop.classList.remove('show');
+            stopVoice();
+            if (isUnlocked) {
+                startBgMusic();
+            }
+        });
+
+        voiceBackdrop.addEventListener('click', function (e) {
+            if (e.target === voiceBackdrop) {
+                voiceBackdrop.classList.remove('show');
+                stopVoice();
+                if (isUnlocked) {
+                    startBgMusic();
+                }
+            }
+        });
+
+        voicePlay.addEventListener('click', function () {
+            if (!isOpen) {
+
+                return;
+            }
+            if (!hasRealVoice) {
+                voiceErr.textContent = 'Chưa có file ghi âm.';
+
+                return;
+            }
+            voiceErr.textContent = '';
+            if (!voiceAudio.paused) {
+                voiceAudio.pause();
+
+                return;
+            }
+            stopBgMusic();
+            voiceAudio.play().catch(function () {
+                voiceErr.textContent = 'Không phát được âm thanh.';
+            });
+        });
+
+        voiceAudio.addEventListener('ended', function () {
+            stopVoice();
+            if (isUnlocked) {
+                startBgMusic();
+            }
+        });
+
         var COLORS = ['#FFB6C1', '#FF85A1', '#FFC0CB', '#F4A0B5', '#E8D5F5', '#fcc5d4'];
 
         function spawnPetals() {
@@ -554,32 +1249,41 @@
                 return;
             }
             petalsReady = true;
-
             for (var i = 0; i < 22; i++) {
-                var p  = document.createElement('div');
+                var p = document.createElement('div');
                 p.className = 'petal';
                 var dot = document.createElement('span');
                 dot.className = 'petal-dot';
-
                 var size = 6 + Math.random() * 9;
-                dot.style.width  = size + 'px';
+                dot.style.width = size + 'px';
                 dot.style.height = (size * 1.35) + 'px';
                 dot.style.setProperty('--pc', COLORS[Math.floor(Math.random() * COLORS.length)]);
-
                 p.appendChild(dot);
                 p.style.left = (4 + Math.random() * 92) + '%';
-
-                var dur   = 6 + Math.random() * 7;
+                var dur = 6 + Math.random() * 7;
                 var delay = Math.random() * 5;
-                var sway  = (Math.random() > 0.5 ? 1 : -1) * (8 + Math.random() * 16);
-
+                var sway = (Math.random() > 0.5 ? 1 : -1) * (8 + Math.random() * 16);
                 p.style.setProperty('--sx', sway + 'px');
                 p.style.setProperty('--po', (0.45 + Math.random() * 0.3).toFixed(2));
                 p.style.animation = 'fall ' + dur + 's ' + delay + 's ease-in-out infinite';
-
                 petalsLayer.appendChild(p);
             }
         }
+
+        updatePassOutput();
+
+        (function shuffleCoverLines() {
+            var tap = document.getElementById('tapLine');
+            var thanks = document.getElementById('thanksLine');
+            if (!tap || !thanks) {
+
+                return;
+            }
+            if (Math.random() < 0.5) {
+                tap.style.order = '2';
+                thanks.style.order = '1';
+            }
+        })();
     })();
     </script>
 
