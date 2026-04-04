@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Happy Last Anniversary</title>
+    <title>Happy our ... Anniversary</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -649,7 +649,12 @@
         position: relative;
         margin: 0;
         padding: 11px 11px 18px;
-        background: linear-gradient(160deg, #fff5f8 0%, #ffe0eb 45%, #f5e6ff 100%);
+        background: linear-gradient(
+          160deg,
+          #fff5f8 0%,
+          #ffe0eb 45%,
+          #f5e6ff 100%
+        );
         border-radius: 22px;
         box-shadow:
           0 0 0 3px #fff8f0,
@@ -699,7 +704,12 @@
         position: relative;
         padding: 9px;
         border-radius: 18px;
-        background: linear-gradient(145deg, #e8d5f5 0%, #ffd6e8 50%, #ffe8f0 100%);
+        background: linear-gradient(
+          145deg,
+          #e8d5f5 0%,
+          #ffd6e8 50%,
+          #ffe8f0 100%
+        );
         box-shadow:
           0 0 0 3px #fff8f0,
           0 0 0 5px rgba(232, 213, 245, 0.9),
@@ -1309,7 +1319,10 @@ Zỡn thui, Híu ấn vào bông hoa màu hồng trên cùng đii`;
         function stopVoice() {
           voiceAudio.pause();
           voiceAudio.currentTime = 0;
-          if (!voiceVideoWrap.classList.contains("is-hidden") && voiceVideo.src) {
+          if (
+            !voiceVideoWrap.classList.contains("is-hidden") &&
+            voiceVideo.src
+          ) {
             voiceVideo.pause();
             voiceVideo.currentTime = 0;
           }
@@ -1319,7 +1332,10 @@ Zỡn thui, Híu ấn vào bông hoa màu hồng trên cùng đii`;
         }
 
         function syncVoiceVideoTime() {
-          if (voiceVideoWrap.classList.contains("is-hidden") || !voiceVideo.src) {
+          if (
+            voiceVideoWrap.classList.contains("is-hidden") ||
+            !voiceVideo.src
+          ) {
             return;
           }
           var a = voiceAudio.currentTime;
@@ -1331,7 +1347,10 @@ Zỡn thui, Híu ấn vào bông hoa màu hồng trên cùng đii`;
 
         voiceAudio.addEventListener("play", function () {
           setVoicePlayIcon(true);
-          if (!voiceVideoWrap.classList.contains("is-hidden") && voiceVideo.src) {
+          if (
+            !voiceVideoWrap.classList.contains("is-hidden") &&
+            voiceVideo.src
+          ) {
             voiceVideo.currentTime = voiceAudio.currentTime;
             voiceVideo.play().catch(function () {});
           }
@@ -1380,7 +1399,10 @@ Zỡn thui, Híu ấn vào bông hoa màu hồng trên cùng đii`;
           var t = parseFloat(voiceSeek.value);
           if (isFinite(t)) {
             voiceAudio.currentTime = t;
-            if (!voiceVideoWrap.classList.contains("is-hidden") && voiceVideo.src) {
+            if (
+              !voiceVideoWrap.classList.contains("is-hidden") &&
+              voiceVideo.src
+            ) {
               voiceVideo.currentTime = t;
             }
           }
