@@ -420,6 +420,9 @@
         width: 100%;
         height: 100%;
         overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+        touch-action: pan-y;
         padding: 38px 26px 56px;
         scrollbar-width: none;
         -ms-overflow-style: none;
@@ -1557,8 +1560,11 @@ Zỡn thui, Híu ấn vào bông hoa màu hồng trên cùng đii`;
           }
         }
 
-        card.addEventListener("click", function () {
+        card.addEventListener("click", function (e) {
           if (!isUnlocked) {
+            return;
+          }
+          if (isOpen && e.target.closest("#insideScroll")) {
             return;
           }
           isOpen = !isOpen;
