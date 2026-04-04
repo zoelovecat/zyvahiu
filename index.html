@@ -429,15 +429,29 @@
         overscroll-behavior: contain;
         -webkit-transform: translateZ(0);
         transform: translateZ(0);
-        -webkit-user-select: none;
-        user-select: none;
         padding: 38px 26px 56px;
         scrollbar-width: none;
         -ms-overflow-style: none;
       }
 
+      .inside-scroll.touch-scroll-fix {
+        -webkit-user-select: none;
+        user-select: none;
+      }
+
       .inside-scroll::-webkit-scrollbar {
         display: none;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .inside-scroll {
+          cursor: grab;
+        }
+        .inside-scroll.dragging-scroll {
+          cursor: grabbing;
+          -webkit-user-select: none;
+          user-select: none;
+        }
       }
 
       .title-area {
@@ -1712,55 +1726,112 @@ Zỡn thui, Híu ấn vào bông hoa màu hồng trên cùng đii`;
 
         updatePassOutput();
 
-        var touchDrag = {
+        var ua = navigator.userAgent || "";
+        var isIOS =
+          /iP(ad|hone|od)/.test(ua) ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        var isSafari = /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
+
+        if (isIOS && isSafari) {
+          insideScroll.classList.add("touch-scroll-fix");
+          var touchDrag = {
+            active: false,
+            startY: 0,
+            startScrollTop: 0,
+          };
+
+          insideScroll.addEventListener(
+            "touchstart",
+            function (e) {
+              if (!isOpen || e.touches.length !== 1) {
+                return;
+              }
+              touchDrag.active = true;
+              touchDrag.startY = e.touches[0].clientY;
+              touchDrag.startScrollTop = insideScroll.scrollTop;
+            },
+            { passive: true },
+          );
+
+          insideScroll.addEventListener(
+            "touchmove",
+            function (e) {
+              if (!touchDrag.active || e.touches.length !== 1) {
+                return;
+              }
+              var currentY = e.touches[0].clientY;
+              var deltaY = touchDrag.startY - currentY;
+              insideScroll.scrollTop = touchDrag.startScrollTop + deltaY;
+              e.preventDefault();
+              e.stopPropagation();
+            },
+            { passive: false },
+          );
+
+          insideScroll.addEventListener(
+            "touchend",
+            function () {
+              touchDrag.active = false;
+            },
+            { passive: true },
+          );
+
+          insideScroll.addEventListener(
+            "touchcancel",
+            function () {
+              touchDrag.active = false;
+            },
+            { passive: true },
+          );
+        }
+
+        var mouseDrag = {
           active: false,
           startY: 0,
           startScrollTop: 0,
         };
 
         insideScroll.addEventListener(
-          "touchstart",
+          "wheel",
           function (e) {
-            if (!isOpen || e.touches.length !== 1) {
+            if (!isOpen) {
               return;
             }
-            touchDrag.active = true;
-            touchDrag.startY = e.touches[0].clientY;
-            touchDrag.startScrollTop = insideScroll.scrollTop;
-          },
-          { passive: true },
-        );
-
-        insideScroll.addEventListener(
-          "touchmove",
-          function (e) {
-            if (!touchDrag.active || e.touches.length !== 1) {
-              return;
-            }
-            var currentY = e.touches[0].clientY;
-            var deltaY = touchDrag.startY - currentY;
-            insideScroll.scrollTop = touchDrag.startScrollTop + deltaY;
+            insideScroll.scrollTop += e.deltaY;
             e.preventDefault();
-            e.stopPropagation();
           },
           { passive: false },
         );
 
-        insideScroll.addEventListener(
-          "touchend",
-          function () {
-            touchDrag.active = false;
-          },
-          { passive: true },
-        );
+        insideScroll.addEventListener("mousedown", function (e) {
+          if (!isOpen || e.button !== 0) {
+            return;
+          }
+          if (e.target.closest("button, input, a, video")) {
+            return;
+          }
+          mouseDrag.active = true;
+          mouseDrag.startY = e.clientY;
+          mouseDrag.startScrollTop = insideScroll.scrollTop;
+          insideScroll.classList.add("dragging-scroll");
+          e.preventDefault();
+        });
 
-        insideScroll.addEventListener(
-          "touchcancel",
-          function () {
-            touchDrag.active = false;
-          },
-          { passive: true },
-        );
+        window.addEventListener("mousemove", function (e) {
+          if (!mouseDrag.active) {
+            return;
+          }
+          var deltaY = mouseDrag.startY - e.clientY;
+          insideScroll.scrollTop = mouseDrag.startScrollTop + deltaY;
+        });
+
+        window.addEventListener("mouseup", function () {
+          if (!mouseDrag.active) {
+            return;
+          }
+          mouseDrag.active = false;
+          insideScroll.classList.remove("dragging-scroll");
+        });
 
         (function shuffleCoverLines() {
           var tap = document.getElementById("tapLine");
