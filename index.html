@@ -627,12 +627,109 @@
       }
 
       .voice-modal {
-        width: min(90vw, 320px);
+        width: min(92vw, 340px);
         border-radius: 14px;
         border: 1.5px solid #f0b4c5;
         background: #fffaf6;
         box-shadow: 0 14px 40px rgba(110, 73, 90, 0.16);
         padding: 16px;
+      }
+
+      .voice-media {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 12px;
+      }
+
+      .voice-cover-frame {
+        position: relative;
+        margin: 0;
+        padding: 11px 11px 18px;
+        background: linear-gradient(160deg, #fff5f8 0%, #ffe0eb 45%, #f5e6ff 100%);
+        border-radius: 22px;
+        box-shadow:
+          0 0 0 3px #fff8f0,
+          0 0 0 5px rgba(255, 182, 193, 0.85),
+          0 0 0 7px rgba(255, 200, 215, 0.35),
+          0 10px 28px rgba(255, 133, 161, 0.22);
+      }
+
+      .voice-cover-frame::before {
+        content: "✿";
+        position: absolute;
+        top: -6px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 14px;
+        color: #ff85a1;
+        text-shadow: 0 0 0 2px #fff8f0;
+        z-index: 2;
+      }
+
+      .voice-cover-inner {
+        border-radius: 16px;
+        overflow: hidden;
+        background: #fff;
+        padding: 5px;
+        box-shadow: inset 0 0 0 1px rgba(255, 182, 193, 0.45);
+      }
+
+      .voice-cover-inner img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: 12px;
+      }
+
+      .voice-cover-caption {
+        margin: 8px 0 0;
+        text-align: center;
+        font-family: "Dancing Script", cursive;
+        font-size: 15px;
+        color: #c9788e;
+        letter-spacing: 2px;
+      }
+
+      .voice-video-wrap {
+        position: relative;
+        padding: 9px;
+        border-radius: 18px;
+        background: linear-gradient(145deg, #e8d5f5 0%, #ffd6e8 50%, #ffe8f0 100%);
+        box-shadow:
+          0 0 0 3px #fff8f0,
+          0 0 0 5px rgba(232, 213, 245, 0.9),
+          0 0 0 7px rgba(255, 182, 193, 0.25),
+          0 8px 22px rgba(180, 130, 170, 0.18);
+      }
+
+      .voice-video-wrap.is-hidden {
+        display: none;
+      }
+
+      .voice-video-wrap::after {
+        content: "♡";
+        position: absolute;
+        bottom: 4px;
+        right: 10px;
+        font-size: 11px;
+        color: rgba(255, 133, 161, 0.55);
+        pointer-events: none;
+      }
+
+      .voice-video-inner {
+        border-radius: 12px;
+        overflow: hidden;
+        background: #2c2228;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+      }
+
+      .voice-video-inner video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
       }
 
       .voice-head {
@@ -827,6 +924,31 @@
             &times;
           </button>
         </div>
+        <div class="voice-media">
+          <figure class="voice-cover-frame">
+            <div class="voice-cover-inner">
+              <img
+                id="voiceCoverImg"
+                src="./cover.jpeg"
+                alt=""
+                width="400"
+                height="400"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="voice-cover-caption">zy trẻ trâu</figcaption>
+          </figure>
+          <div class="voice-video-wrap" id="voiceVideoWrap">
+            <div class="voice-video-inner">
+              <video
+                id="voiceVideo"
+                playsinline
+                muted
+                preload="metadata"
+              ></video>
+            </div>
+          </div>
+        </div>
         <div class="voice-player">
           <button
             type="button"
@@ -994,6 +1116,8 @@
         var PASSWORD = "hiuzy";
         var BG_MUSIC_URL = "./cover.mp3";
         var VOICE_URL = "./ghiam.m4a";
+        var COVER_IMAGE_URL = "./cover.jpeg";
+        var VOICE_VIDEO_URL = "./ghiam.mp4";
         var TITLE_BASE = "Happy our";
         var SENDER = "Zy";
         var LETTER = `Hai hai hai haiii
@@ -1051,6 +1175,9 @@ Zỡn thui, Híu ấn vào bông hoa màu hồng trên cùng đii`;
         var voiceTimeCur = document.getElementById("voiceTimeCur");
         var voiceTimeEnd = document.getElementById("voiceTimeEnd");
         var voiceErr = document.getElementById("voiceErr");
+        var voiceVideo = document.getElementById("voiceVideo");
+        var voiceVideoWrap = document.getElementById("voiceVideoWrap");
+        var voiceCoverImg = document.getElementById("voiceCoverImg");
 
         var timers = [];
         var intervals = [];
@@ -1066,6 +1193,8 @@ Zỡn thui, Híu ấn vào bông hoa màu hồng trên cùng đii`;
         var hasRealMusic = BG_MUSIC_URL && BG_MUSIC_URL !== "YOUR_BG_MUSIC_URL";
         var hasRealVoice =
           VOICE_URL && VOICE_URL !== "YOUR_VOICE_RECORDING_URL";
+        var hasRealVideo =
+          VOICE_VIDEO_URL && VOICE_VIDEO_URL !== "YOUR_VOICE_VIDEO_URL";
 
         if (hasRealMusic) {
           bgMusic.src = BG_MUSIC_URL;
@@ -1073,6 +1202,18 @@ Zỡn thui, Híu ấn vào bông hoa màu hồng trên cùng đii`;
         if (hasRealVoice) {
           voiceAudio.src = VOICE_URL;
         }
+        if (COVER_IMAGE_URL) {
+          voiceCoverImg.src = COVER_IMAGE_URL;
+        }
+        if (hasRealVideo) {
+          voiceVideo.src = VOICE_VIDEO_URL;
+        } else {
+          voiceVideoWrap.classList.add("is-hidden");
+        }
+
+        voiceVideo.addEventListener("error", function () {
+          voiceVideoWrap.classList.add("is-hidden");
+        });
 
         function addTimer(fn, ms) {
           var t = setTimeout(fn, ms);
@@ -1165,17 +1306,39 @@ Zỡn thui, Híu ấn vào bông hoa màu hồng trên cùng đii`;
         function stopVoice() {
           voiceAudio.pause();
           voiceAudio.currentTime = 0;
+          if (!voiceVideoWrap.classList.contains("is-hidden") && voiceVideo.src) {
+            voiceVideo.pause();
+            voiceVideo.currentTime = 0;
+          }
           voiceSeek.value = "0";
           voiceErr.textContent = "";
           updateVoiceTimeUi();
         }
 
+        function syncVoiceVideoTime() {
+          if (voiceVideoWrap.classList.contains("is-hidden") || !voiceVideo.src) {
+            return;
+          }
+          var a = voiceAudio.currentTime;
+          var v = voiceVideo.currentTime;
+          if (Math.abs(v - a) > 0.35) {
+            voiceVideo.currentTime = a;
+          }
+        }
+
         voiceAudio.addEventListener("play", function () {
           setVoicePlayIcon(true);
+          if (!voiceVideoWrap.classList.contains("is-hidden") && voiceVideo.src) {
+            voiceVideo.currentTime = voiceAudio.currentTime;
+            voiceVideo.play().catch(function () {});
+          }
         });
 
         voiceAudio.addEventListener("pause", function () {
           setVoicePlayIcon(false);
+          if (!voiceVideoWrap.classList.contains("is-hidden")) {
+            voiceVideo.pause();
+          }
         });
 
         voiceAudio.addEventListener("loadedmetadata", function () {
@@ -1191,6 +1354,9 @@ Zỡn thui, Híu ấn vào bông hoa màu hồng trên cùng đii`;
         voiceAudio.addEventListener("timeupdate", function () {
           if (!voiceSeeking) {
             updateVoiceTimeUi();
+          }
+          if (!voiceSeeking && !voiceAudio.paused) {
+            syncVoiceVideoTime();
           }
         });
 
@@ -1211,6 +1377,9 @@ Zỡn thui, Híu ấn vào bông hoa màu hồng trên cùng đii`;
           var t = parseFloat(voiceSeek.value);
           if (isFinite(t)) {
             voiceAudio.currentTime = t;
+            if (!voiceVideoWrap.classList.contains("is-hidden") && voiceVideo.src) {
+              voiceVideo.currentTime = t;
+            }
           }
           voiceTimeCur.textContent = formatVoiceTime(
             voiceAudio.currentTime || 0,
