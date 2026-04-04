@@ -429,6 +429,8 @@
         overscroll-behavior: contain;
         -webkit-transform: translateZ(0);
         transform: translateZ(0);
+        -webkit-user-select: none;
+        user-select: none;
         padding: 38px 26px 56px;
         scrollbar-width: none;
         -ms-overflow-style: none;
@@ -1710,9 +1712,55 @@ Zỡn thui, Híu ấn vào bông hoa màu hồng trên cùng đii`;
 
         updatePassOutput();
 
-        insideScroll.addEventListener("touchmove", function (e) {
-          e.stopPropagation();
-        }, { passive: true });
+        var touchDrag = {
+          active: false,
+          startY: 0,
+          startScrollTop: 0,
+        };
+
+        insideScroll.addEventListener(
+          "touchstart",
+          function (e) {
+            if (!isOpen || e.touches.length !== 1) {
+              return;
+            }
+            touchDrag.active = true;
+            touchDrag.startY = e.touches[0].clientY;
+            touchDrag.startScrollTop = insideScroll.scrollTop;
+          },
+          { passive: true },
+        );
+
+        insideScroll.addEventListener(
+          "touchmove",
+          function (e) {
+            if (!touchDrag.active || e.touches.length !== 1) {
+              return;
+            }
+            var currentY = e.touches[0].clientY;
+            var deltaY = touchDrag.startY - currentY;
+            insideScroll.scrollTop = touchDrag.startScrollTop + deltaY;
+            e.preventDefault();
+            e.stopPropagation();
+          },
+          { passive: false },
+        );
+
+        insideScroll.addEventListener(
+          "touchend",
+          function () {
+            touchDrag.active = false;
+          },
+          { passive: true },
+        );
+
+        insideScroll.addEventListener(
+          "touchcancel",
+          function () {
+            touchDrag.active = false;
+          },
+          { passive: true },
+        );
 
         (function shuffleCoverLines() {
           var tap = document.getElementById("tapLine");
